@@ -2,6 +2,8 @@
 
 Personal interactive portfolio website for **Aazam Shahid Khan** (`@AazamKhan007`) — built with a restrained editorial design, smooth scroll choreography, and interactive case-study drawers.
 
+Live site: https://atelier-aazam.vercel.app/
+
 ## Overview
 
 - **Minimal Editorial Palette:** Deep obsidian (`#0B0B0C`), warm stone off-white contrast band (`#F4F3EF`), and subtle champagne accent (`#D4B996`).
@@ -16,6 +18,7 @@ Personal interactive portfolio website for **Aazam Shahid Khan** (`@AazamKhan007
 3. Build for production: `npm run build`
 
 The production files are generated in `dist/`. Deploy that directory with a static hosting provider.
+Vercel is connected to this repository and deploys updates from `main`.
 
 ## Author
 
