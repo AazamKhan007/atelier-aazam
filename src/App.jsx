@@ -1248,6 +1248,20 @@ export default function App() {
         @media (max-width: 768px) {
           .cursor-dot, .cursor-pill, .hover-preview-card { display: none !important; }
         }
+        @media (max-width: 639px) {
+          .hero-actions > .btn-liquid {
+            min-width: 0;
+            width: 100%;
+            min-height: 46px;
+            padding: 11px 8px;
+            justify-content: center;
+            gap: 6px;
+            font-size: 13px;
+            white-space: nowrap;
+          }
+          .hero-actions > .btn-liquid > svg { flex-shrink: 0; width: 14px; height: 14px; }
+          .hero-actions .btn-slot { flex-shrink: 0; }
+        }
         :where(a, button, input, textarea, select):focus-visible {
           outline: 2px solid #75FE4F !important;
           outline-offset: 3px;
@@ -1298,13 +1312,12 @@ export default function App() {
         .swiss-row {
           transition: background-color 0.22s ease, padding-left 0.24s cubic-bezier(0.22, 1, 0.36, 1), padding-right 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .swiss-row:hover {
-          background-color: #75FE4F;
-          padding-left: 1.5rem;
-          padding-right: 1.5rem;
+        @media (hover: hover) and (pointer: fine) {
+          .swiss-row:hover { background-color: #75FE4F; }
+          .swiss-row:hover .swiss-initials { transform: translateX(-4px) scale(1.04); }
         }
-        .swiss-row:hover .swiss-initials {
-          transform: translateX(-4px) scale(1.04);
+        @media (min-width: 640px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+          .swiss-row:hover { padding-left: 1.5rem; padding-right: 1.5rem; }
         }
         .swiss-initials {
           transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1447,7 +1460,7 @@ export default function App() {
         {/* HERO */}
         <section
           ref={heroRef}
-          className="relative min-h-[97vh] pt-28 sm:pt-36 pb-14 flex flex-col justify-between overflow-hidden"
+          className="relative min-h-[97vh] pt-[88px] sm:pt-36 pb-10 sm:pb-14 flex flex-col justify-between overflow-hidden"
         >
           <MagneticDotsField enabled={fieldEnabled && !reducedMotion} containerRef={heroRef} mouseRef={mouseRef} />
           <div
@@ -1458,9 +1471,9 @@ export default function App() {
             }}
           />
 
-          <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+          <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-8 items-end">
             <div className="lg:col-span-8">
-              <div className="hero-stagger delay-1 flex w-fit max-w-full flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-2.5 text-[11px] font-mono-meta uppercase text-[#9A9890] mb-6 sm:mb-8">
+              <div className="hero-stagger delay-1 flex w-fit max-w-full flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-2.5 text-[11px] font-mono-meta uppercase text-[#9A9890] mb-5 sm:mb-8">
                 <span className="w-fit shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full border border-[#75FE4F]/35 text-[#75FE4F] bg-[#75FE4F]/10">
                   Based in Lucknow
                 </span>
@@ -1476,15 +1489,15 @@ export default function App() {
                 <span className="font-serif-accent text-[#75FE4F] text-[1.08em]">{PROFILE.nameLast}</span>
               </h1>
 
-              <p className="hero-stagger delay-3 mt-7 sm:mt-9 text-base sm:text-xl text-[#B5B2AA] max-w-xl leading-relaxed">
+              <p className="hero-stagger delay-3 mt-5 sm:mt-9 text-base sm:text-xl text-[#B5B2AA] max-w-xl leading-[1.55] sm:leading-relaxed">
                 I&apos;m a Computer Science Engineering graduate and Team Lead at Techeot Solutions LLP, building{" "}
                 <span className="text-[#FFFFFF]">full-stack applications</span>, practical AI integrations and workflow automations.
               </p>
-              <p className="hero-stagger delay-3 mt-2.5 font-mono-meta text-xs text-[#96938C]">
+              <p className="hero-stagger delay-3 mt-2 font-mono-meta text-xs text-[#96938C] sm:mt-2.5">
                 {PROFILE.tagline}
               </p>
 
-              <div className="hero-stagger delay-4 mt-9 sm:mt-11 flex flex-wrap items-center gap-3.5">
+              <div className="hero-actions hero-stagger delay-4 mt-6 sm:mt-11 grid grid-cols-2 items-stretch gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
                 <LiquidButton
                   onClick={() => scrollToSection("work")}
                   cursorLabel="EXPLORE"
@@ -1499,7 +1512,8 @@ export default function App() {
                   onClick={() => setContactOpen(true)}
                   cursorLabel="SAY HI"
                   flairColor="#FFFFFF"
-                  slotText="Start a Conversation"
+                  aria-label="Start a Conversation"
+                  slotText={<><span className="sm:hidden">Contact Me</span><span className="hidden sm:inline">Start a Conversation</span></>}
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-white/20 bg-white/[0.03] text-[#FFFFFF] hover:text-[#000000] hover:border-[#FFFFFF] text-sm font-medium"
                 />
 
@@ -1510,7 +1524,8 @@ export default function App() {
                   rel="noopener noreferrer"
                   cursorLabel="LINKEDIN"
                   flairColor="#FFFFFF"
-                  slotText="LinkedIn Profile"
+                  aria-label="LinkedIn Profile"
+                  slotText={<><span className="sm:hidden">LinkedIn</span><span className="hidden sm:inline">LinkedIn Profile</span></>}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/20 bg-white/[0.03] text-white hover:text-black text-sm font-medium"
                 >
                   <ArrowUpRight className="w-4 h-4" />
@@ -1533,7 +1548,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 mt-14 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-[11px] text-[#96938C] font-mono-meta">
+          <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 mt-8 sm:mt-14 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-[11px] text-[#96938C] font-mono-meta">
             <div className="flex items-center gap-4">
               <span>01 / SCROLL TO EXPLORE</span>
               <button
@@ -1615,9 +1630,9 @@ export default function App() {
         </section>
 
         {/* SELECTED WORK — SWISS ACID WHITE CHAPTER */}
-        <section id="work" className="py-24 sm:py-32 bg-[#FFFFFF] text-[#000000] border-y border-black">
+        <section id="work" className="py-16 sm:py-32 bg-[#FFFFFF] text-[#000000] border-y border-black">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-black">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 pb-6 sm:pb-10 border-b border-black">
             <div>
               <span className="font-mono-meta text-[11px] uppercase bg-[#000000] text-[#75FE4F] px-2.5 py-1 inline-block">03 — Swiss Project Index</span>
               <h2 className="mt-4 font-display text-[clamp(2.4rem,5.5vw,4.6rem)] leading-[0.98] font-bold tracking-tight uppercase text-[#000000]">
@@ -1625,14 +1640,14 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Filter projects">
               {["All", "Full-Stack", "Backend", "Creative UI"].map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setActiveFilter(cat)}
                   aria-pressed={activeFilter === cat}
-                  className={`px-4 py-2 text-xs font-mono-meta uppercase border transition-all ${
+                  className={`min-h-10 sm:min-h-0 px-3 sm:px-4 py-2 text-xs font-mono-meta uppercase border transition-all ${
                     activeFilter === cat
                       ? "border-black bg-[#75FE4F] text-black font-semibold"
                       : "border-black/25 text-black/65 hover:border-black hover:text-black"
@@ -1653,24 +1668,24 @@ export default function App() {
                 onMouseEnter={() => { if (!reducedMotion) setHoveredProject(p); }}
                 onMouseLeave={() => setHoveredProject(null)}
                 onClick={() => setActiveProject(p)}
-                className="swiss-row w-full text-left py-7 sm:py-9 px-2 sm:px-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+                className="swiss-row w-full text-left py-5 sm:py-9 px-1 sm:px-3 flex flex-row items-center justify-between gap-3 sm:gap-4 group"
               >
-                <div className="flex items-baseline gap-5 sm:gap-8">
-                  <span className="font-mono-meta text-xs font-semibold text-black/60 w-10 shrink-0">{p.code}</span>
-                  <div>
-                    <div className="font-display text-2xl sm:text-4xl lg:text-[2.85rem] font-semibold tracking-tight text-[#000000] leading-tight uppercase">
+                <div className="flex min-w-0 flex-1 items-baseline gap-3 sm:gap-8">
+                  <span className="font-mono-meta text-[10px] sm:text-xs font-semibold text-black/60 w-8 sm:w-10 shrink-0">{p.code}</span>
+                  <div className="min-w-0">
+                    <div className="font-display text-xl sm:text-4xl lg:text-[2.85rem] font-semibold tracking-tight text-[#000000] leading-tight uppercase break-words">
                       {p.title}
                     </div>
-                    <div className="mt-1 font-mono-meta text-[11px] uppercase text-black/60">
+                    <div className="mt-1 font-mono-meta text-[10px] sm:text-[11px] uppercase text-black/60 break-words">
                       {p.lang} · {p.category}
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center justify-between sm:justify-end gap-6 pl-14 sm:pl-0">
-                  <span className="swiss-initials font-display text-4xl sm:text-6xl font-bold tracking-tighter text-black/90 leading-none select-none">
+                <div className="flex shrink-0 items-center justify-end gap-6">
+                  <span className="swiss-initials hidden sm:block font-display text-4xl sm:text-6xl font-bold tracking-tighter text-black/90 leading-none select-none">
                     {PROJECT_INITIALS[p.id] || p.title.slice(0, 2).toUpperCase()}
                   </span>
-                  <span className="w-10 h-10 border border-black flex items-center justify-center bg-transparent group-hover:bg-black group-hover:text-[#75FE4F] transition-colors">
+                  <span className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 border border-black flex items-center justify-center bg-transparent group-hover:bg-black group-hover:text-[#75FE4F] transition-colors">
                     <ArrowUpRight className="w-5 h-5" />
                   </span>
                 </div>
