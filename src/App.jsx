@@ -24,18 +24,18 @@ const PROFILE = {
   nameMiddle: "Shahid",
   nameLast: "Khan",
   handle: "@AazamKhan007",
-  role: "Full-Stack Developer · India",
-  tagline: "Writes code that sometimes works · Powered by chai & late-night bugs",
+  role: "Team Lead · Full-Stack Developer",
+  tagline: "Full-stack development · AI & workflow automation · Project coordination",
   email: "aazam2004aazam@gmail.com",
   github: "https://github.com/AazamKhan007",
   linkedin: "https://www.linkedin.com/in/aazamkhan0007",
   location: "Lucknow, India",
   coords: "26.85° N",
   stats: [
-    { value: "25", label: "Public Repos" },
-    { value: "71", label: "Contributions / Yr" },
-    { value: "06", label: "Flagship Builds" },
-    { value: "PRO", label: "GitHub Member" },
+    { value: "2026", label: "CSE Graduation" },
+    { value: "17", label: "Public Repos" },
+    { value: "08", label: "Selected Projects" },
+    { value: "03", label: "Professional Roles" },
   ],
 };
 
@@ -48,7 +48,7 @@ const PROJECTS = [
     lang: "Next.js · JavaScript",
     gradient: "linear-gradient(135deg, #1E1C19 0%, #2D261F 55%, #0B0B0B 100%)",
     url: "https://github.com/AazamKhan007/HustleHQ",
-    liveUrl: "",
+    liveUrl: "https://hustle-hq-nh6s.vercel.app/",
     description:
       "AI-powered career assistance portal built with Next.js that helps users create resumes and cover letters, practice mock interviews, and get personalized industry insights.",
     tags: ["Next.js", "JavaScript", "AI Workflows", "Full-Stack"],
@@ -66,7 +66,7 @@ const PROJECTS = [
     lang: "JavaScript · E-Commerce",
     gradient: "linear-gradient(135deg, #17171B 0%, #27252B 55%, #050505 100%)",
     url: "https://github.com/AazamKhan007/Monvique",
-    liveUrl: "",
+    liveUrl: "https://monvique-kart.vercel.app/",
     description:
       "Full-stack e-commerce web application focused on modern product browsing, structured storefront architecture, and smooth user shopping flows.",
     tags: ["JavaScript", "Full-Stack", "Storefront", "Responsive UI"],
@@ -102,14 +102,14 @@ const PROJECTS = [
     lang: "JavaScript · RESTful App",
     gradient: "linear-gradient(135deg, #1A1715 0%, #2B2420 55%, #050505 100%)",
     url: "https://github.com/AazamKhan007/Wanderlust_",
-    liveUrl: "",
+    liveUrl: "https://wanderlust-fawn-eta.vercel.app/",
     description:
       "A full-stack web application for browsing, creating, and managing travel accommodation listings following clean RESTful architecture principles.",
     tags: ["JavaScript", "RESTful Architecture", "CRUD", "Full-Stack"],
     highlights: [
       "RESTful routes for creating, editing & browsing listings",
       "Structured listing management flow",
-      "Pinned flagship repository on GitHub",
+      "Live deployment for browsing accommodation listings",
     ],
   },
   {
@@ -119,15 +119,15 @@ const PROJECTS = [
     category: "Creative UI",
     lang: "JavaScript · Location App",
     gradient: "linear-gradient(135deg, #1D1615 0%, #2E211E 55%, #050505 100%)",
-    url: "https://github.com/AazamKhan007/Nukkad-Ninja-1",
+    url: "https://github.com/AazamKhan007/Nukkad-Ninja",
     liveUrl: "",
     description:
-      "Location-based web app helping people discover nearby street food vendors with real-time distance, hygiene ratings, digital menus, and map navigation.",
+      "Street-food discovery project inspired by the Make4Lucknow Buildathon. The prototype explores location, affordability, hygiene ratings, and digital menus; the full-stack rebuild is in development.",
     tags: ["JavaScript", "Maps & Navigation", "UI Design", "Discovery"],
     highlights: [
-      "Real-time vendor distance & map navigation flow",
-      "Hygiene ratings and scannable digital menus",
-      "Designed for fast mobile street-side browsing",
+      "Location-based discovery and mobile-first vendor browsing",
+      "Make4Lucknow Buildathon: team selected among the top 35 ideas",
+      "Backend API for discovery, ratings, menus and favorites",
     ],
   },
   {
@@ -144,18 +144,50 @@ const PROJECTS = [
     tags: ["GDSC", "Sustainability", "Figma Prototype", "Logistics"],
     highlights: [
       "Smart rerouting workflow to reduce empty trips",
-      "Built for GDSC Solution Challenge impact criteria",
+      "GDG on Campus Solution Challenge participation",
       "End-to-end interactive product prototype",
+    ],
+  },
+  {
+    id: "pitlane",
+    code: "P.07",
+    title: "Pitlane / DropBox",
+    category: "Full-Stack",
+    lang: "Rust · Electron · Kotlin · WebRTC",
+    gradient: "linear-gradient(135deg, #15171B 0%, #34201C 55%, #080808 100%)",
+    url: "https://github.com/AazamKhan007/DropBox",
+    liveUrl: "https://pitlane-share.vercel.app/",
+    description: "A cross-platform file-sharing project built to make transferring between devices less dependent on their operating systems. Native desktop and Android test builds use direct encrypted local transfer; the browser preview uses WebRTC.",
+    tags: ["Rust", "Electron", "Kotlin", "WebRTC", "Vercel"],
+    highlights: [
+      "Direct encrypted transfer with SHA-256 integrity checks",
+      "Downloadable Windows, macOS, Linux and Android preview builds",
+      "QR pairing and browser-to-browser preview; real-device testing ongoing",
+    ],
+  },
+  {
+    id: "cake-town",
+    code: "P.08",
+    title: "Cake Town",
+    category: "Creative UI",
+    lang: "React · Vite · Firebase",
+    gradient: "linear-gradient(135deg, #2D2019 0%, #614632 55%, #0B0B0B 100%)",
+    url: "https://github.com/AazamKhan007/Cake-Town",
+    liveUrl: "https://cake-town-tau.vercel.app/",
+    description: "A responsive bakery storefront concept with editorial product photography, an interactive catalog, custom cake enquiries, a cart and demo checkout.",
+    tags: ["React", "Vite", "Firebase", "Responsive UI"],
+    highlights: [
+      "Mobile-first storefront with detail pages, search and filters",
+      "Real photography, reviews and scroll-triggered bakery video",
+      "Guest cart and demo checkout; no live payment processing",
     ],
   },
 ];
 
 const ARCHIVE_PROJECTS = [
-  { name: "Cake-Town", lang: "CSS", desc: "Responsive cake shop website with animated UI & user auth.", url: "https://github.com/AazamKhan007/Cake-Town" },
   { name: "QuoraZ", lang: "JavaScript", desc: "Futuristic, Gen Z-inspired React Q&A platform.", url: "https://github.com/AazamKhan007/QuoraZ" },
   { name: "RiverFlow", lang: "TypeScript", desc: "Forked Next.js, TypeScript & Appwrite Stack Overflow clone.", url: "https://github.com/AazamKhan007/RiverFlow" },
   { name: "Spotify-Clone", lang: "CSS", desc: "Responsive Spotify web player clone built with Flexbox.", url: "https://github.com/AazamKhan007/Spotify-Clone" },
-  { name: "DropBox", lang: "Rust", desc: "Rust exploration repository.", url: "https://github.com/AazamKhan007/DropBox" },
   { name: "Blog-platform", lang: "HTML", desc: "Clean article publishing layout titled Weblog.", url: "https://github.com/AazamKhan007/Blog-platform" },
 ];
 
@@ -173,20 +205,28 @@ const STACK_DATA = {
     { name: "RBAC Security", note: "Role-based access control & auth (Finance Backend)" },
     { name: "MongoDB", note: "Document data modeling for web apps" },
     { name: "MySQL", note: "Relational schemas & structured queries" },
-    { name: "Appwrite", note: "Backend-as-a-service integration (RiverFlow)" },
+    { name: "Supabase & Firebase", note: "Authentication, databases and storage for full-stack projects" },
     { name: "Analytics APIs", note: "Structured data endpoints for dashboards" },
   ],
   "Languages & Tools": [
-    { name: "JavaScript", note: "Primary language across 10+ full-stack repos" },
+    { name: "JavaScript", note: "Primary language for full-stack web applications" },
     { name: "Python", note: "Scripting & problem solving (erp-coding-test)" },
-    { name: "Rust", note: "Exploring systems programming (DropBox)" },
+    { name: "Rust & Kotlin", note: "Native encrypted transfer project (Pitlane / DropBox)" },
     { name: "Git & GitHub", note: "Branching, PR workflows & open source (Pull Shark)" },
     { name: "AI Workflows", note: "Career & resume generation flows (HustleHQ)" },
     { name: "Problem Solving", note: "Clean debugging & iterative delivery" },
   ],
+  "AI & Automation": [
+    { name: "n8n & Zapier", note: "Practical workflow automation with triggers, actions and integrations" },
+    { name: "Prompt Engineering", note: "Structured prompts, output validation and iterative refinement" },
+    { name: "AI Integrations", note: "AI-assisted career tools and useful prompt-driven workflows" },
+    { name: "Emerging AI Tools", note: "Hands-on exploration of new models and agentic technologies" },
+    { name: "Workflow QA", note: "Human review, quality checks and process improvement" },
+    { name: "Project Coordination", note: "Team and SME coordination, delivery and progress tracking" },
+  ],
 };
 
-const DEFAULT_CUSTOM_STATE = {
+const LEGACY_DEFAULT_CUSTOM_STATE = {
   experiences: [
     {
       role: "Independent Full-Stack Developer",
@@ -220,7 +260,76 @@ const DEFAULT_CUSTOM_STATE = {
   ],
 };
 
+const DEFAULT_CUSTOM_STATE = {
+  experiences: [
+    {
+      role: "Team Lead",
+      org: "Techeot Solutions LLP · Lucknow",
+      period: "Jun 2026 – Present",
+      details: "Coordinate projects, team workflows and subject-matter experts across EdTech, AI/ML, localization, e-learning and digital services. Work on AI-assisted content and quality assurance, workflow automation, delivery coordination and process improvements.",
+    },
+    {
+      role: "Intern Software Engineer",
+      org: "Infoseek Software Systems · Lucknow",
+      period: "Jan – Apr 2026",
+      details: "Built responsive web interfaces and full-stack functionality, worked with React and the MERN stack, developed the Monvique commerce project and helped rebuild a hospital website frontend.",
+    },
+    {
+      role: "Tech Intern (Software Development)",
+      org: "CampSum.com · Hybrid",
+      period: "Jul – Oct 2025",
+      details: "Contributed to CampSum and its admin platform: authentication including Google OAuth, accommodation browsing and admin CRUD, user management, optimized image uploads, and session fixes.",
+    },
+    {
+      role: "Independent Full-Stack Developer",
+      org: "GitHub · @AazamKhan007",
+      period: "Ongoing",
+      details: "Build and maintain full-stack applications, practical AI and automation projects, and cross-platform file sharing. Focus on reliable systems, thoughtful UI and useful outcomes.",
+    },
+    {
+      role: "Solution Challenge Builder",
+      org: "GDG on Campus · Project Fluxway",
+      period: "2025",
+      details: "Designed and prototyped a sustainable logistics solution using smart rerouting concepts to reduce empty return trips; participated in the GDG on Campus Solution Challenge.",
+    },
+  ],
+  education: [
+    {
+      degree: "B.Tech · Computer Science & Engineering",
+      school: "Khwaja Moinuddin Chishti Language University (KMCLU), Lucknow",
+      period: "2022 – 2026",
+      details: "Computer Science Engineering graduate. Foundation in programming, web technologies, data structures, software development and database fundamentals.",
+    },
+  ],
+  certifications: [
+    { title: "Tech Internship Completion", issuer: "CampSum Global Enterprises", year: "2025", details: "Three-month internship contributing to CampSum and its admin platform.", verified: false },
+    { title: "Summer Internship & Technical Training", issuer: "India Space Lab", year: "2025", details: "Technical training program and final report on Remote Sensing and GIS.", verified: false },
+    { title: "Make4Lucknow Buildathon", issuer: "Make4Lucknow · Team Alpha Squad", year: "2025", details: "Selected among the top 35 teams from 240+ project ideas; presented Nukkad Ninja.", verified: false },
+    { title: "GDG on Campus Solution Challenge", issuer: "GDG on Campus · Hack2skill", year: "2025", details: "Certificate of participation for Fluxway, a sustainable logistics prototype.", verified: false },
+    { title: "Frontend Web Development Internship", issuer: "MotionCut", year: "2023", details: "One-month internship focused on HTML, CSS and JavaScript.", verified: false },
+  ],
+};
+
 const STORAGE_KEY = "atelier_aazam_react_v1";
+const PROFILE_REVISION = 2;
+
+function loadProfileState(raw) {
+  if (!raw) return { ...DEFAULT_CUSTOM_STATE, profileRevision: PROFILE_REVISION };
+  const saved = JSON.parse(raw);
+  if (!saved || typeof saved !== "object") return { ...DEFAULT_CUSTOM_STATE, profileRevision: PROFILE_REVISION };
+  if (saved.profileRevision === PROFILE_REVISION) return saved;
+  const result = { ...DEFAULT_CUSTOM_STATE, profileRevision: PROFILE_REVISION };
+  // Replace the old built-in defaults but preserve genuinely added or edited local entries.
+  for (const key of ["experiences", "education", "certifications"]) {
+    if (!Array.isArray(saved[key])) continue;
+    const previousDefaults = new Set(LEGACY_DEFAULT_CUSTOM_STATE[key].map((entry) => JSON.stringify(entry)));
+    const customEntries = saved[key].filter((entry) => entry && !previousDefaults.has(JSON.stringify(entry)));
+    if (key === "education" && customEntries.length) result[key] = customEntries;
+    else if (customEntries.length) result[key] = [...DEFAULT_CUSTOM_STATE[key], ...customEntries.filter((entry) =>
+      !DEFAULT_CUSTOM_STATE[key].some((current) => JSON.stringify(current) === JSON.stringify(entry)))];
+  }
+  return result;
+}
 
 /* ============================================================================
    REUSABLE INTERACTIVE COMPONENTS (Osmo Supply + React Bits Inspired)
@@ -503,7 +612,8 @@ function VelocityMarquee() {
     "Full-Stack Engineering",
     "Next.js & React",
     "RESTful APIs & RBAC",
-    "AI-Powered Web Apps",
+    "AI & Workflow Automation",
+    "n8n · Prompt Engineering",
     "Interactive UI Craft",
   ];
 
@@ -573,6 +683,8 @@ const PROJECT_INITIALS = {
   wanderlust: "WL",
   "nukkad-ninja": "NN",
   fluxway: "FW",
+  pitlane: "PL",
+  "cake-town": "CT",
 };
 
 function Preloader({ onDone }) {
@@ -677,11 +789,11 @@ export default function App() {
   const [customState, setCustomState] = useState(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      return loadProfileState(raw);
     } catch {
       /* ignore storage errors */
     }
-    return DEFAULT_CUSTOM_STATE;
+    return loadProfileState(null);
   });
 
   const [activeFilter, setActiveFilter] = useState("All");
@@ -1355,7 +1467,7 @@ export default function App() {
             <div className="lg:col-span-8">
               <div className="hero-stagger delay-1 inline-flex items-center gap-2.5 text-[11px] font-mono-meta uppercase text-[#9A9890] mb-6 sm:mb-8">
                 <span className="px-2.5 py-1 rounded-full border border-[#75FE4F]/35 text-[#75FE4F] bg-[#75FE4F]/10">
-                  Available for work
+                  Based in Lucknow
                 </span>
                 <span onMouseEnter={scrambleRole} className="cursor-default">
                   {roleDisplay}
@@ -1370,8 +1482,8 @@ export default function App() {
               </h1>
 
               <p className="hero-stagger delay-3 mt-7 sm:mt-9 text-base sm:text-xl text-[#B5B2AA] max-w-xl leading-relaxed">
-                I engineer resilient full-stack applications and sharp, tactile interfaces with{" "}
-                <span className="text-[#FFFFFF]">Next.js, React</span>, and clean API architecture.
+                I&apos;m a Computer Science Engineering graduate and Team Lead at Techeot Solutions LLP, building{" "}
+                <span className="text-[#FFFFFF]">full-stack applications</span>, practical AI integrations and workflow automations.
               </p>
               <p className="hero-stagger delay-3 mt-2.5 font-mono-meta text-xs text-[#66645E]">
                 {PROFILE.tagline}
@@ -1395,6 +1507,19 @@ export default function App() {
                   slotText="Start a Conversation"
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-white/20 bg-white/[0.03] text-[#FFFFFF] hover:text-[#000000] hover:border-[#FFFFFF] text-sm font-medium"
                 />
+
+                <LiquidButton
+                  as="a"
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  cursorLabel="LINKEDIN"
+                  flairColor="#FFFFFF"
+                  slotText="LinkedIn Profile"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/20 bg-white/[0.03] text-white hover:text-black text-sm font-medium"
+                >
+                  <ArrowUpRight className="w-4 h-4" />
+                </LiquidButton>
 
                 <LiquidButton
                   onClick={() => setResumeOpen(true)}
@@ -1462,18 +1587,18 @@ export default function App() {
 
             <div className="lg:col-span-9">
               <ScrollRevealWords
-                text="Helping ideas turn into fast, dependable digital products — from AI career portals and full-stack commerce to role-based backend APIs."
+                text="Building useful digital products, improving workflows, and connecting thoughtful engineering with real-world delivery."
                 className="font-display text-[clamp(1.85rem,3.8vw,3.35rem)] leading-[1.14] font-medium text-[#000000]"
               />
 
               <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-8 text-[15px] leading-relaxed text-[#43413C]">
                 <p>
-                  I work across the full stack with JavaScript, React, Next.js, and modern databases, focusing on clean
-                  component structure, predictable APIs, and details that actually feel good to interact with.
+                  I work across the full stack with JavaScript, React, Next.js, APIs and modern databases. Alongside engineering,
+                  I coordinate teams, projects and quality workflows at Techeot Solutions LLP.
                 </p>
                 <p>
-                  Across 25 public repositories on GitHub, I&apos;ve built everything from location-based street-food
-                  discovery apps to secure analytics backends — while exploring Python and Rust on the side.
+                  I&apos;ve built e-commerce, career tools, location-based discovery and cross-platform file sharing projects.
+                  I enjoy n8n, prompt engineering, AI-assisted workflows and hands-on exploration of emerging technologies.
                 </p>
               </div>
 
@@ -1717,7 +1842,7 @@ export default function App() {
                             : "border-white/15 text-[#9A9890]"
                         }`}
                       >
-                        {c.verified ? "Verified" : "Added"}
+                        {c.verified ? "Verified" : "Credential"}
                       </span>
                       <span className="font-mono-meta text-[11px] text-[#66645E]">{c.year}</span>
                     </div>
@@ -2026,7 +2151,7 @@ export default function App() {
               <div className="border-b border-white/10 pb-4">
                 <h3 className="font-display text-2xl font-medium">Aazam Shahid Khan</h3>
                 <p className="text-xs text-[#9A9890] mt-1">
-                  Full-Stack Web Developer · {PROFILE.location} · {PROFILE.email} · github.com/AazamKhan007
+                  Team Lead · Full-Stack Developer · {PROFILE.location} · {PROFILE.email} · github.com/AazamKhan007 · linkedin.com/in/aazamkhan0007
                 </p>
               </div>
               <div>

@@ -4,11 +4,13 @@ Personal interactive portfolio website for **Aazam Shahid Khan** (`@AazamKhan007
 
 Live site: https://atelier-aazam.vercel.app/
 
+LinkedIn: https://www.linkedin.com/in/aazamkhan0007
+
 ## Overview
 
 - **Minimal Editorial Palette:** Deep obsidian (`#0B0B0C`), warm stone off-white contrast band (`#F4F3EF`), and subtle champagne accent (`#D4B996`).
-- **Interactive Selected Work:** Filterable flagship project index (`HustleHQ`, `Monvique`, `Finance-Dashboard-Backend`, `Wanderlust_`, `Nukkad-Ninja-1`, `Fluxway`) with cursor-tracked floating previews and slide-over case-study drawers.
-- **Complete Profile Sections:** Hero with live IST clock, About/Manifesto, expandable Experience timeline, editable Education & Certifications cards (`localStorage` persisted), tabbed Tech Stack matrix, and one-click email copy / contact modal.
+- **Interactive Selected Work:** Filterable flagship project index (`HustleHQ`, `Monvique`, `Finance-Dashboard-Backend`, `Wanderlust_`, `Nukkad-Ninja`, `Fluxway`, `DropBox / Pitlane`, `Cake Town`) with cursor-tracked floating previews and slide-over case-study drawers.
+- **Complete Profile Sections:** Hero with live IST clock, About/Manifesto, expandable Experience timeline, current professional experience and education, editable Education & Certifications cards (`localStorage` persisted), tabbed Tech Stack matrix, and one-click email copy / contact modal.
 - **React App:** Built with Vite, Tailwind CSS, and Lucide icons. The portfolio component lives in `src/App.jsx`.
 
 ## Quick Start
