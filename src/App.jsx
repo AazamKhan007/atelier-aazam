@@ -292,9 +292,10 @@ const PROFILE_CONTENT = {
   ],
   hackathons: [
     {
-      title: "Make4Lucknow Buildathon", issuer: "Kalam Pragati · ERA Foundation · AKTU Training & Placement Cell",
+      title: "Make4Lucknow Buildathon", issuer: "Kalam Pragati · ERA Foundation · AKTU Training and Placement Office",
       period: "19–20 Jun 2025 · AKTU, Lucknow", project: "Nukkad Ninja", result: "Top 35 teams shortlisted",
       details: "Team Alpha Squad was selected among 35 teams from 240+ project ideas. Presented a mobile-first street-food discovery prototype focused on location, affordability and hygiene.",
+      image: "/credentials/make4lucknow.webp", imageAlt: "Make4Lucknow Buildathon certificate of participation for Aazam Shahid Khan, 19–20 June 2025",
       source: "https://www.linkedin.com/feed/update/urn:li:activity:7342290797410603008/",
       projectUrl: "https://github.com/AazamKhan007/Nukkad-Ninja",
     },
