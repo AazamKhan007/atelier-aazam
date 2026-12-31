@@ -33,7 +33,7 @@ const PROFILE = {
   coords: "26.85° N",
   stats: [
     { value: "2026", label: "CSE Graduation" },
-    { value: "17", label: "Public Repos" },
+    { value: "18", label: "Public Repos" },
     { value: "08", label: "Selected Projects" },
     { value: "03", label: "Professional Roles" },
   ],
@@ -135,12 +135,12 @@ const PROJECTS = [
     code: "P.06",
     title: "Fluxway",
     category: "Creative UI",
-    lang: "GDSC Solution Challenge",
+    lang: "GDG on Campus Solution Challenge",
     gradient: "linear-gradient(135deg, #16181D 0%, #222630 55%, #050505 100%)",
     url: "https://github.com/AazamKhan007/Fluxway",
     liveUrl: "",
     description:
-      "GDSC Solution Challenge project focused on sustainable logistics, featuring smart rerouting concepts to minimize empty return trips and environmental impact.",
+      "GDG on Campus Solution Challenge project focused on sustainable logistics, featuring smart rerouting concepts to minimize empty return trips and environmental impact.",
     tags: ["GDSC", "Sustainability", "Figma Prototype", "Logistics"],
     highlights: [
       "Smart rerouting workflow to reduce empty trips",
@@ -210,7 +210,7 @@ const STACK_DATA = {
   ],
   "Languages & Tools": [
     { name: "JavaScript", note: "Primary language for full-stack web applications" },
-    { name: "Python", note: "Scripting & problem solving (erp-coding-test)" },
+    { name: "Python", note: "Scripting & problem solving" },
     { name: "Rust & Kotlin", note: "Native encrypted transfer project (Pitlane / DropBox)" },
     { name: "Git & GitHub", note: "Branching, PR workflows & open source (Pull Shark)" },
     { name: "AI Workflows", note: "Career & resume generation flows (HustleHQ)" },
@@ -252,12 +252,6 @@ const PROFILE_CONTENT = {
       org: "GitHub · @AazamKhan007",
       period: "Ongoing",
       details: "Build and maintain full-stack applications, practical AI and automation projects, and cross-platform file sharing. Focus on reliable systems, thoughtful UI and useful outcomes.",
-    },
-    {
-      role: "Solution Challenge Builder",
-      org: "GDG on Campus · Project Fluxway",
-      period: "2025",
-      details: "Designed and prototyped a sustainable logistics solution using smart rerouting concepts to reduce empty return trips; participated in the GDG on Campus Solution Challenge.",
     },
   ],
   education: [
@@ -321,6 +315,20 @@ const PROFILE_CONTENT = {
    REUSABLE INTERACTIVE COMPONENTS (Osmo Supply + React Bits Inspired)
    ============================================================================ */
 
+const motionQuery = "(prefers-reduced-motion: reduce)";
+const prefersReducedMotion = () => window.matchMedia(motionQuery).matches;
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(prefersReducedMotion);
+  useEffect(() => {
+    const query = window.matchMedia(motionQuery);
+    const update = () => setReduced(query.matches);
+    query.addEventListener("change", update);
+    update();
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return reduced;
+}
+
 function LiquidButton({
   as = "button",
   href,
@@ -348,7 +356,7 @@ function LiquidButton({
 
   const handleMagnetic = (e) => {
     const el = ref.current;
-    if (!el || !window.matchMedia("(pointer: fine)").matches) return;
+    if (!el || prefersReducedMotion() || !window.matchMedia("(pointer: fine)").matches) return;
     const r = el.getBoundingClientRect();
     const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
     const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
@@ -370,7 +378,7 @@ function LiquidButton({
       {slotText ? (
         <span className="btn-slot">
           <span>{slotText}</span>
-          <span>{slotText}</span>
+          <span aria-hidden="true">{slotText}</span>
         </span>
       ) : null}
       {children}
@@ -540,7 +548,7 @@ function TiltPortrait() {
 
   const handleMove = (e) => {
     const el = cardRef.current;
-    if (!el || !window.matchMedia("(pointer: fine)").matches) return;
+    if (!el || prefersReducedMotion() || !window.matchMedia("(pointer: fine)").matches) return;
     const r = el.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;
@@ -583,7 +591,7 @@ function TiltPortrait() {
             <span className="text-[#75FE4F]">LKO / IN</span>
           </div>
         </div>
-        <div className="mt-3 flex items-center justify-between text-[10px] text-[#66645E] font-mono-meta px-1">
+        <div className="mt-3 flex items-center justify-between text-[10px] text-[#96938C] font-mono-meta px-1">
           <span>INTERACTIVE TILT FRAME</span>
           <span>{PROFILE.coords}</span>
         </div>
@@ -592,7 +600,7 @@ function TiltPortrait() {
   );
 }
 
-function VelocityMarquee() {
+function VelocityMarquee({ reducedMotion }) {
   const trackRef = useRef(null);
   const items = [
     "Full-Stack Engineering",
@@ -604,6 +612,10 @@ function VelocityMarquee() {
   ];
 
   useEffect(() => {
+    if (reducedMotion) {
+      if (trackRef.current) trackRef.current.style.transform = "";
+      return;
+    }
     let offset = 0;
     let dir = -1;
     let boost = 0;
@@ -639,15 +651,15 @@ function VelocityMarquee() {
       window.removeEventListener("scroll", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <div className="border-y border-white/10 py-5 overflow-hidden bg-[#000000]">
       <div
         ref={trackRef}
-        className="flex w-max will-change-transform items-center gap-10 text-xs sm:text-sm font-mono-meta text-[#9A9890] uppercase tracking-[0.2em]"
+        className={`flex items-center text-xs sm:text-sm font-mono-meta text-[#9A9890] uppercase tracking-[0.2em] ${reducedMotion ? "flex-wrap justify-center gap-4 px-5" : "w-max will-change-transform gap-10"}`}
       >
-        {[...items, ...items].map((label, idx) => (
+        {(reducedMotion ? items : [...items, ...items]).map((label, idx) => (
           <React.Fragment key={idx}>
             <span>{label}</span>
             <span className="text-[#75FE4F]">✦</span>
@@ -705,7 +717,7 @@ function Preloader({ onDone }) {
         opacity: leaving ? 0.96 : 1,
         cursor: "pointer",
       }}
-      aria-label="Loading portfolio"
+      aria-label="Loading portfolio" aria-hidden="true"
     >
       <div className="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-[#75FE4F] select-none">
         {greetings[idx]}
@@ -727,13 +739,13 @@ function Preloader({ onDone }) {
   );
 }
 
-function ScrollRevealWords({ text, className = "" }) {
+function ScrollRevealWords({ text, className = "", reducedMotion }) {
   const ref = useRef(null);
   const [progress, setProgress] = useState(1);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || reducedMotion) return;
     const onScroll = () => {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
@@ -745,19 +757,19 @@ function ScrollRevealWords({ text, className = "" }) {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [reducedMotion]);
 
   const words = text.split(" ");
   return (
     <h2 ref={ref} className={className}>
       {words.map((word, i) => {
         const threshold = (i + 1) / words.length;
-        const lit = progress >= threshold * 0.92;
+        const lit = reducedMotion || progress >= threshold * 0.92;
         return (
           <span
             key={i}
             style={{
-              opacity: lit ? 1 : 0.22,
+              opacity: 1,
               transition: "opacity 0.28s ease, color 0.28s ease",
               color: lit ? undefined : "#666666",
             }}
@@ -771,7 +783,8 @@ function ScrollRevealWords({ text, className = "" }) {
 }
 
 export default function App() {
-  const [showPreloader, setShowPreloader] = useState(true);
+  const reducedMotion = useReducedMotion();
+  const [showPreloader, setShowPreloader] = useState(() => !prefersReducedMotion());
   const [activeFilter, setActiveFilter] = useState("All");
   const [activeStack, setActiveStack] = useState("Frontend");
   const [showArchive, setShowArchive] = useState(false);
@@ -803,6 +816,17 @@ export default function App() {
   const previewRef = useRef(null);
   const toastTimerRef = useRef(null);
   const cmdkInputRef = useRef(null);
+  const dialogRef = useRef(null);
+  const focusReturnRef = useRef(null);
+  const modalKey = activeProject ? "project" : contactOpen ? "contact" : resumeOpen ? "resume" : cmdkOpen ? "command" : null;
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setShowPreloader(false);
+      setRoleDisplay(PROFILE.role);
+      setHoveredProject(null);
+    }
+  }, [reducedMotion]);
 
   const showToast = useCallback((text) => {
     setToast({ show: true, text });
@@ -872,6 +896,7 @@ export default function App() {
 
   // Crisp zero-blur contextual cursor + momentum floating preview
   useEffect(() => {
+    if (reducedMotion) return;
     const isFine = window.matchMedia("(pointer: fine)").matches;
     const onMove = (e) => {
       mouseRef.current.x = e.clientX;
@@ -950,14 +975,14 @@ export default function App() {
       window.removeEventListener("mouseup", onUp);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [reducedMotion]);
 
   // Keyboard shortcuts (⌘K / Ctrl+K & ESC)
   useEffect(() => {
     const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setCmdkOpen((v) => !v);
+        if (!modalKey || modalKey === "command") setCmdkOpen((v) => !v);
       } else if (e.key === "Escape") {
         setCmdkOpen(false);
         setActiveProject(null);
@@ -967,26 +992,54 @@ export default function App() {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  }, [modalKey]);
 
   useEffect(() => {
-    if (cmdkOpen) {
-      setCmdkQuery("");
-      setTimeout(() => cmdkInputRef.current?.focus(), 60);
-    }
+    if (cmdkOpen) setCmdkQuery("");
   }, [cmdkOpen]);
 
-  // Body scroll lock when any overlay is open
+  // Focus management, keyboard trap, body scroll lock and restoration.
   useEffect(() => {
-    const locked = Boolean(activeProject || contactOpen || resumeOpen || cmdkOpen);
-    document.body.style.overflow = locked ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    if (!modalKey) {
+      const previous = focusReturnRef.current;
+      focusReturnRef.current = null;
+      if (previous?.isConnected && previous.getClientRects().length) previous.focus({ preventScroll: true });
+      else if (previous) document.querySelector('[aria-label="Toggle menu"]')?.focus({ preventScroll: true });
+      return;
+    }
+
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!focusReturnRef.current) focusReturnRef.current = document.activeElement;
+    const background = [document.querySelector("#portfolio-header"), document.querySelector("#top")].filter(Boolean);
+    background.forEach((el) => { el.inert = true; });
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusable = () => Array.from(dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex="0"]'))
+      .filter((el) => el.getClientRects().length > 0 && el.tabIndex >= 0);
+    const target = dialog.querySelector("[data-dialog-focus]") || focusable()[0] || dialog;
+    target.focus({ preventScroll: true });
+    const trap = (e) => {
+      if (e.key !== "Tab") return;
+      const items = focusable();
+      if (!items.length) { e.preventDefault(); dialog.focus(); return; }
+      const first = items[0], last = items[items.length - 1];
+      if (!dialog.contains(document.activeElement) || (e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
     };
-  }, [activeProject, contactOpen, resumeOpen, cmdkOpen]);
+    document.addEventListener("keydown", trap);
+    return () => {
+      document.removeEventListener("keydown", trap);
+      document.body.style.overflow = oldOverflow;
+      background.forEach((el) => { el.inert = false; });
+    };
+  }, [modalKey]);
 
   // Role scramble hover
   const scrambleRole = () => {
+    if (prefersReducedMotion()) return;
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     let frame = 0;
     const iv = setInterval(() => {
@@ -1011,7 +1064,7 @@ export default function App() {
   const scrollToSection = useCallback((id) => {
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }, []);
 
   const filteredProjects = useMemo(
@@ -1201,10 +1254,34 @@ export default function App() {
         @media (max-width: 768px) {
           .cursor-dot, .cursor-pill, .hover-preview-card { display: none !important; }
         }
+        :where(a, button, input, textarea, select):focus-visible {
+          outline: 2px solid #75FE4F !important;
+          outline-offset: 3px;
+          box-shadow: 0 0 0 5px #161616 !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+          .hero-stagger { opacity: 1 !important; transform: none !important; }
+          .cursor-dot, .cursor-pill, .hover-preview-card { display: none !important; }
+          .tilt-card, .portrait-img, .btn-liquid, .swiss-initials, .spotlight-card { transform: none !important; }
+          .swiss-row:hover { padding-left: inherit; padding-right: inherit; }
+        }
         @media print {
-          body * { visibility: hidden; }
-          #printable-resume, #printable-resume * { visibility: visible; }
-          #printable-resume { position: fixed; inset: 0; background: #fff !important; color: #000 !important; padding: 32px !important; }
+          @page { size: A4; margin: 14mm 15mm; }
+          html, body, #root { background: #fff !important; color: #111 !important; height: auto !important; overflow: visible !important; }
+          #root > div { min-height: 0 !important; overflow: visible !important; background: white !important; }
+          #root > div:has(.resume-dialog) > :not(.resume-dialog):not(style) { display: none !important; }
+          #root > div::before { display: none !important; }
+          .resume-dialog, .resume-sheet { display: block !important; position: static !important; inset: auto !important; width: 100% !important; max-width: none !important; max-height: none !important; height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: #fff !important; backdrop-filter: none !important; }
+          .resume-toolbar { display: none !important; }
+          #printable-resume { margin: 0 !important; font: 10pt/1.4 Arial, sans-serif !important; color: #111 !important; }
+          #printable-resume * { color: #111 !important; font-family: Arial, sans-serif !important; letter-spacing: normal !important; }
+          #printable-resume h3 { font-size: 19pt; }
+          #printable-resume h4 { font-size: 11pt; border-bottom: 1px solid #aaa; padding-bottom: 3pt; break-after: avoid; }
+          #printable-resume p, #printable-resume .resume-entry { font-size: 9.5pt; }
+          #printable-resume .resume-entry { break-inside: avoid; }
+          #printable-resume > section { margin-top: 10pt !important; }
+          #printable-resume .resume-entry + .resume-entry { margin-top: 5pt !important; }
         }
 
         /* Swiss Acid Brutalism Enhancements */
@@ -1252,7 +1329,7 @@ export default function App() {
           user-select: none;
         }
       `}</style>
-      {showPreloader && <Preloader onDone={() => setShowPreloader(false)} />}
+      {showPreloader && !reducedMotion && <Preloader onDone={() => setShowPreloader(false)} />}
 
       {/* Scroll Progress */}
       <div
@@ -1265,7 +1342,7 @@ export default function App() {
       <div ref={cursorPillRef} className="cursor-pill" />
 
       {/* Header */}
-      <header
+      <header id="portfolio-header"
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b ${
           scrolled ? "bg-[#000000]/85 backdrop-blur-xl border-white/10" : "border-transparent"
         }`}
@@ -1278,11 +1355,11 @@ export default function App() {
           >
             <span className="w-2 h-2 rounded-full bg-[#75FE4F] transition-transform duration-300 group-hover:scale-125" />
             <span className="font-display text-sm sm:text-base font-medium tracking-tight text-[#FFFFFF]">
-              Aazam<span className="text-[#66645E]">.dev</span>
+              AazamKhan<span className="text-[#9A9890]">.me</span>
             </span>
           </button>
 
-          <nav className="hidden md:flex items-center gap-7 text-[13px] text-[#9A9890]" aria-label="Primary">
+          <nav className="hidden xl:flex items-center gap-7 text-[13px] text-[#9A9890]" aria-label="Primary">
             {[
               ["about", "About"],
               ["work", "Work"],
@@ -1320,7 +1397,7 @@ export default function App() {
             >
               <Search className="w-3 h-3" />
               <span>Menu</span>
-              <span className="text-[#66645E] border border-white/10 rounded px-1 text-[9px]">⌘K</span>
+              <span className="text-[#96938C] border border-white/10 rounded px-1 text-[9px]">⌘K</span>
             </button>
             <div className="hidden sm:flex items-center gap-2 font-mono-meta text-[11px] text-[#9A9890] border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.02]">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -1331,7 +1408,8 @@ export default function App() {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle menu"
-              className="md:hidden w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-[#FFFFFF] hover:bg-white/10"
+              aria-expanded={mobileMenuOpen}
+              className="xl:hidden w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-[#FFFFFF] hover:bg-white/10"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -1339,7 +1417,7 @@ export default function App() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#000000]/95 backdrop-blur-xl border-t border-white/10 px-5 py-5 flex flex-col gap-3 text-base">
+          <div className="xl:hidden bg-[#000000]/95 backdrop-blur-xl border-t border-white/10 px-5 py-5 flex flex-col gap-3 text-base">
             {[
               ["about", "About"],
               ["work", "Work"],
@@ -1377,7 +1455,7 @@ export default function App() {
           ref={heroRef}
           className="relative min-h-[97vh] pt-28 sm:pt-36 pb-14 flex flex-col justify-between overflow-hidden"
         >
-          <MagneticDotsField enabled={fieldEnabled} containerRef={heroRef} mouseRef={mouseRef} />
+          <MagneticDotsField enabled={fieldEnabled && !reducedMotion} containerRef={heroRef} mouseRef={mouseRef} />
           <div
             className="absolute inset-0 pointer-events-none z-[1]"
             style={{
@@ -1408,7 +1486,7 @@ export default function App() {
                 I&apos;m a Computer Science Engineering graduate and Team Lead at Techeot Solutions LLP, building{" "}
                 <span className="text-[#FFFFFF]">full-stack applications</span>, practical AI integrations and workflow automations.
               </p>
-              <p className="hero-stagger delay-3 mt-2.5 font-mono-meta text-xs text-[#66645E]">
+              <p className="hero-stagger delay-3 mt-2.5 font-mono-meta text-xs text-[#96938C]">
                 {PROFILE.tagline}
               </p>
 
@@ -1461,15 +1539,17 @@ export default function App() {
             </div>
           </div>
 
-          <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 mt-14 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-[11px] text-[#66645E] font-mono-meta">
+          <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 mt-14 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-[11px] text-[#96938C] font-mono-meta">
             <div className="flex items-center gap-4">
               <span>01 / SCROLL TO EXPLORE</span>
               <button
                 type="button"
                 onClick={() => setFieldEnabled((v) => !v)}
+                disabled={reducedMotion}
+                aria-pressed={fieldEnabled && !reducedMotion}
                 className="hover:text-[#75FE4F] transition-colors uppercase"
               >
-                {fieldEnabled ? "[ FIELD: ON ]" : "[ FIELD: OFF ]"}
+                {reducedMotion ? "[ FIELD: REDUCED MOTION ]" : fieldEnabled ? "[ FIELD: ON ]" : "[ FIELD: OFF ]"}
               </button>
             </div>
             <div className="flex items-center gap-6">
@@ -1496,7 +1576,7 @@ export default function App() {
         </section>
 
         {/* VELOCITY MARQUEE */}
-        <VelocityMarquee />
+        <VelocityMarquee reducedMotion={reducedMotion} />
 
         {/* ABOUT / MANIFESTO (Warm Stone Light Contrast Band) */}
         <section id="about" className="bg-[#FFFFFF] text-[#000000] py-24 sm:py-32">
@@ -1510,6 +1590,7 @@ export default function App() {
 
             <div className="lg:col-span-9">
               <ScrollRevealWords
+                reducedMotion={reducedMotion}
                 text="Building useful digital products, improving workflows, and connecting thoughtful engineering with real-world delivery."
                 className="font-display text-[clamp(1.85rem,3.8vw,3.35rem)] leading-[1.14] font-medium text-[#000000]"
               />
@@ -1550,12 +1631,13 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
               {["All", "Full-Stack", "Backend", "Creative UI"].map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setActiveFilter(cat)}
+                  aria-pressed={activeFilter === cat}
                   className={`px-4 py-2 text-xs font-mono-meta uppercase border transition-all ${
                     activeFilter === cat
                       ? "border-black bg-[#75FE4F] text-black font-semibold"
@@ -1574,7 +1656,7 @@ export default function App() {
                 key={p.id}
                 type="button"
                 data-cursor="VIEW"
-                onMouseEnter={() => setHoveredProject(p)}
+                onMouseEnter={() => { if (!reducedMotion) setHoveredProject(p); }}
                 onMouseLeave={() => setHoveredProject(null)}
                 onClick={() => setActiveProject(p)}
                 className="swiss-row w-full text-left py-7 sm:py-9 px-2 sm:px-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
@@ -1606,7 +1688,8 @@ export default function App() {
             <LiquidButton
               onClick={() => setShowArchive((v) => !v)}
               flairColor="#FFFFFF"
-              className="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-white/15 text-xs font-mono-meta uppercase text-[#9A9890] hover:text-[#000000] hover:border-[#FFFFFF]"
+              aria-expanded={showArchive}
+              className="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-black/40 text-xs font-mono-meta uppercase text-[#43413C] hover:text-[#000000] hover:border-black"
             >
               <span>{showArchive ? "Hide Extra Repositories" : `View More Repositories (${ARCHIVE_PROJECTS.length})`}</span>
               <Plus className={`w-3.5 h-3.5 transition-transform ${showArchive ? "rotate-45" : ""}`} />
@@ -1665,7 +1748,7 @@ export default function App() {
                       className="w-full py-7 flex items-center justify-between gap-6 text-left group"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
-                        <span className="font-mono-meta text-xs text-[#66645E] w-28 shrink-0">{item.period}</span>
+                        <span className="font-mono-meta text-xs text-[#96938C] w-28 shrink-0">{item.period}</span>
                         <div>
                           <div className="font-display text-xl sm:text-2xl font-medium text-[#FFFFFF] group-hover:text-[#75FE4F] transition-colors">
                             {item.role}
@@ -1824,6 +1907,7 @@ export default function App() {
                     key={tab}
                     type="button"
                     onClick={() => setActiveStack(tab)}
+                    aria-pressed={activeStack === tab}
                     className={`px-4 py-2 rounded-full text-xs font-mono-meta uppercase border transition-all ${
                       activeStack === tab
                         ? "border-[#75FE4F] bg-[#75FE4F] text-[#000000]"
@@ -1841,7 +1925,7 @@ export default function App() {
                 <SpotlightCard key={s.name} className="p-6 rounded-2xl">
                   <div className="flex items-center justify-between">
                     <span className="font-display text-xl font-medium text-[#FFFFFF]">{s.name}</span>
-                    <span className="font-mono-meta text-[10px] text-[#66645E]">0{i + 1}</span>
+                    <span className="font-mono-meta text-[10px] text-[#96938C]">0{i + 1}</span>
                   </div>
                   <p className="mt-2.5 text-xs text-[#9A9890] leading-relaxed">{s.note}</p>
                 </SpotlightCard>
@@ -1978,6 +2062,9 @@ export default function App() {
           className="fixed inset-0 z-70 bg-black/75 backdrop-blur-sm flex justify-end"
           role="dialog"
           aria-modal="true"
+          aria-label="Project case study"
+          ref={dialogRef}
+          tabIndex={-1}
         >
           <div className="w-full max-w-xl h-full bg-[#050505] border-l border-white/10 p-6 sm:p-10 overflow-y-auto flex flex-col justify-between">
             <div>
@@ -2007,7 +2094,7 @@ export default function App() {
               <p className="mt-6 text-[15px] text-[#B8B6AF] leading-relaxed">{activeProject.description}</p>
 
               <div className="mt-7">
-                <div className="font-mono-meta text-[11px] uppercase text-[#66645E] mb-3">Tech Stack</div>
+                <div className="font-mono-meta text-[11px] uppercase text-[#96938C] mb-3">Tech Stack</div>
                 <div className="flex flex-wrap gap-2">
                   {activeProject.tags.map((t) => (
                     <span
@@ -2021,7 +2108,7 @@ export default function App() {
               </div>
 
               <div className="mt-7 pt-6 border-t border-white/10">
-                <div className="font-mono-meta text-[11px] uppercase text-[#66645E] mb-3">Highlights</div>
+                <div className="font-mono-meta text-[11px] uppercase text-[#96938C] mb-3">Highlights</div>
                 <ul className="space-y-2.5 text-sm text-[#9A9890]">
                   {activeProject.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-2.5">
@@ -2070,12 +2157,15 @@ export default function App() {
       {resumeOpen && (
         <div
           onClick={(e) => e.target === e.currentTarget && setResumeOpen(false)}
-          className="fixed inset-0 z-70 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="resume-dialog fixed inset-0 z-70 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
+          aria-label="Resume preview"
+          ref={dialogRef}
+          tabIndex={-1}
         >
-          <div className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#0C0C0C] border border-white/15 p-6 sm:p-8">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+          <div className="resume-sheet w-full max-w-2xl max-h-[88dvh] overflow-y-auto rounded-2xl bg-[#0C0C0C] border border-white/15 p-4 sm:p-8">
+            <div className="resume-toolbar flex flex-wrap gap-2 items-center justify-between pb-4 border-b border-white/10">
               <span className="font-mono-meta text-xs uppercase text-[#75FE4F]">ATS-Ready Resume Preview</span>
               <div className="flex items-center gap-2">
                 <button
@@ -2100,44 +2190,61 @@ export default function App() {
             <div id="printable-resume" className="mt-6 space-y-6 text-sm">
               <div className="border-b border-white/10 pb-4">
                 <h3 className="font-display text-2xl font-medium">Aazam Shahid Khan</h3>
-                <p className="text-xs text-[#9A9890] mt-1">
-                  Team Lead · Full-Stack Developer · {PROFILE.location} · {PROFILE.email} · github.com/AazamKhan007 · linkedin.com/in/aazamkhan0007
+                <p className="text-xs text-[#9A9890] mt-1 break-words">
+                  Team Lead · Full-Stack Developer · {PROFILE.location}
+                </p>
+                <p className="text-xs text-[#9A9890] mt-1 break-words">
+                  {PROFILE.email} · aazamkhan.me · github.com/AazamKhan007 · linkedin.com/in/aazamkhan0007
                 </p>
               </div>
-              <div>
-                <div className="font-mono-meta text-[10px] uppercase text-[#75FE4F] mb-2">Selected Projects</div>
-                <div className="space-y-2.5">
-                  {PROJECTS.slice(0, 4).map((p) => (
-                    <div key={p.id}>
-                      <div className="font-medium text-[#FFFFFF]">
-                        {p.title} <span className="text-xs text-[#9A9890] font-normal">({p.lang})</span>
-                      </div>
-                      <p className="text-xs text-[#9A9890]">{p.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <div className="font-mono-meta text-[10px] uppercase text-[#75FE4F] mb-2">Experience</div>
+              <section>
+                <h4 className="font-mono-meta text-[11px] uppercase text-[#75FE4F] mb-2">Experience</h4>
                 <div className="space-y-2.5">
                   {PROFILE_CONTENT.experiences.map((ex, i) => (
-                    <div key={i}>
-                      <div className="font-medium text-[#FFFFFF]">
-                        {ex.role} — <span className="text-[#9A9890] font-normal">{ex.org} ({ex.period})</span>
-                      </div>
+                    <div key={i} className="resume-entry">
+                      <div className="font-medium text-white">{ex.role} — <span className="text-[#9A9890] font-normal">{ex.org} ({ex.period})</span></div>
                       <p className="text-xs text-[#9A9890]">{ex.details}</p>
                     </div>
                   ))}
                 </div>
-              </div>
-              <div>
-                <div className="font-mono-meta text-[10px] uppercase text-[#75FE4F] mb-2">Education &amp; Credentials</div>
+              </section>
+              <section>
+                <h4 className="font-mono-meta text-[11px] uppercase text-[#75FE4F] mb-2">Selected Projects</h4>
+                <div className="space-y-2.5">
+                  {PROJECTS.slice(0, 4).map((p) => (
+                    <div key={p.id} className="resume-entry">
+                      <div className="font-medium text-white">{p.title} <span className="text-xs text-[#9A9890] font-normal">({p.lang})</span></div>
+                      <p className="text-xs text-[#9A9890]">{p.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+              <section>
+                <h4 className="font-mono-meta text-[11px] uppercase text-[#75FE4F] mb-2">Technical Skills</h4>
+                <p className="text-xs text-[#9A9890]">JavaScript, TypeScript, React, Next.js, Node.js, Express, MongoDB, PostgreSQL, Supabase, Firebase, REST APIs, Git, n8n, prompt engineering and workflow automation.</p>
+              </section>
+              <section>
+                <h4 className="font-mono-meta text-[11px] uppercase text-[#75FE4F] mb-2">Education</h4>
                 {PROFILE_CONTENT.education.map((ed, i) => (
-                  <div key={i} className="text-xs text-[#9A9890]">
-                    <span className="text-[#FFFFFF] font-medium">{ed.degree}</span> · {ed.school} ({ed.period})
-                  </div>
+                  <div key={i} className="resume-entry text-xs text-[#9A9890]"><span className="text-white font-medium">{ed.degree}</span> · {ed.school} ({ed.period})</div>
                 ))}
-              </div>
+              </section>
+              <section>
+                <h4 className="font-mono-meta text-[11px] uppercase text-[#75FE4F] mb-2">Training &amp; Certifications</h4>
+                <div className="space-y-2">
+                  {PROFILE_CONTENT.certifications.map((c) => (
+                    <p key={c.title} className="resume-entry text-xs text-[#9A9890]"><span className="text-white font-medium">{c.title}</span> — {c.issuer} ({c.period})</p>
+                  ))}
+                </div>
+              </section>
+              <section>
+                <h4 className="font-mono-meta text-[11px] uppercase text-[#75FE4F] mb-2">Hackathons &amp; Challenges</h4>
+                <div className="space-y-2">
+                  {PROFILE_CONTENT.hackathons.map((h) => (
+                    <p key={h.title} className="resume-entry text-xs text-[#9A9890]"><span className="text-white font-medium">{h.title}</span> — {h.project} · {h.result} ({h.period})</p>
+                  ))}
+                </div>
+              </section>
             </div>
           </div>
         </div>
@@ -2150,22 +2257,27 @@ export default function App() {
           className="fixed inset-0 z-70 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
           role="dialog"
           aria-modal="true"
+          aria-label="Search portfolio"
+          ref={dialogRef}
+          tabIndex={-1}
         >
           <div className="w-full max-w-lg rounded-2xl bg-[#0C0C0C] border border-white/15 overflow-hidden shadow-2xl">
             <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
               <Search className="w-4 h-4 text-[#9A9890]" />
               <input
                 ref={cmdkInputRef}
+                data-dialog-focus
+                aria-label="Search sections, projects or actions"
                 value={cmdkQuery}
                 onChange={(e) => setCmdkQuery(e.target.value)}
                 type="text"
                 placeholder="Jump to section, project, or action..."
-                className="w-full bg-transparent text-sm text-[#FFFFFF] placeholder:text-[#66645E] focus:outline-none"
+                className="w-full bg-transparent text-sm text-[#FFFFFF] placeholder:text-[#96938C] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setCmdkOpen(false)}
-                className="font-mono-meta text-[10px] text-[#66645E] border border-white/10 rounded px-1.5 py-0.5 hover:text-[#FFFFFF]"
+                className="font-mono-meta text-[10px] text-[#96938C] border border-white/10 rounded px-1.5 py-0.5 hover:text-[#FFFFFF]"
               >
                 ESC
               </button>
@@ -2183,11 +2295,11 @@ export default function App() {
                     className="w-full px-3.5 py-2.5 rounded-xl text-left flex items-center justify-between hover:bg-white/[0.06] transition-colors"
                   >
                     <span className="text-sm text-[#FFFFFF]">{item.label}</span>
-                    <span className="font-mono-meta text-[10px] uppercase text-[#66645E]">{item.group}</span>
+                    <span className="font-mono-meta text-[10px] uppercase text-[#96938C]">{item.group}</span>
                   </button>
                 ))
               ) : (
-                <div className="py-6 text-center text-xs text-[#66645E]">No matching commands.</div>
+                <div className="py-6 text-center text-xs text-[#96938C]">No matching commands.</div>
               )}
             </div>
           </div>
@@ -2201,8 +2313,11 @@ export default function App() {
           className="fixed inset-0 z-70 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
+          aria-label="Start a conversation"
+          ref={dialogRef}
+          tabIndex={-1}
         >
-          <div className="w-full max-w-lg rounded-2xl bg-[#0C0C0C] border border-white/10 p-6 sm:p-8">
+          <div className="w-full max-w-lg max-h-[88dvh] overflow-y-auto rounded-2xl bg-[#0C0C0C] border border-white/10 p-5 sm:p-8">
             <div className="flex items-center justify-between pb-5 border-b border-white/10">
               <div>
                 <div className="font-mono-meta text-[10px] uppercase text-[#75FE4F]">Direct Inquiry</div>
@@ -2219,36 +2334,42 @@ export default function App() {
             </div>
             <form onSubmit={handleContactSubmit} className="mt-6 space-y-4">
               <div>
-                <label className="block font-mono-meta text-[11px] uppercase text-[#9A9890] mb-1.5">Your Name</label>
+                <label htmlFor="contact-name" className="block font-mono-meta text-[11px] uppercase text-[#9A9890] mb-1.5">Your Name</label>
                 <input
                   type="text"
+                  id="contact-name"
                   required
+                  data-dialog-focus
+                  autoComplete="name"
                   value={contactForm.name}
                   onChange={(e) => setContactForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="e.g. Rohan Mehta"
-                  className="w-full rounded-xl bg-[#000000] border border-white/10 px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#585650] focus:outline-none focus:border-[#75FE4F]"
+                  className="w-full rounded-xl bg-[#000000] border border-white/10 px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#9A9890] focus:outline-none focus:border-[#75FE4F]"
                 />
               </div>
               <div>
-                <label className="block font-mono-meta text-[11px] uppercase text-[#9A9890] mb-1.5">Email Address</label>
+                <label htmlFor="contact-email" className="block font-mono-meta text-[11px] uppercase text-[#9A9890] mb-1.5">Email Address</label>
                 <input
                   type="email"
+                  id="contact-email"
                   required
+                  autoComplete="email"
                   value={contactForm.email}
                   onChange={(e) => setContactForm((f) => ({ ...f, email: e.target.value }))}
                   placeholder="you@company.com"
-                  className="w-full rounded-xl bg-[#000000] border border-white/10 px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#585650] focus:outline-none focus:border-[#75FE4F]"
+                  className="w-full rounded-xl bg-[#000000] border border-white/10 px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#9A9890] focus:outline-none focus:border-[#75FE4F]"
                 />
               </div>
               <div>
-                <label className="block font-mono-meta text-[11px] uppercase text-[#9A9890] mb-1.5">Message</label>
+                <label htmlFor="contact-message" className="block font-mono-meta text-[11px] uppercase text-[#9A9890] mb-1.5">Message</label>
                 <textarea
                   rows={4}
+                  id="contact-message"
                   required
                   value={contactForm.message}
                   onChange={(e) => setContactForm((f) => ({ ...f, message: e.target.value }))}
                   placeholder="Tell me about the project or role..."
-                  className="w-full rounded-xl bg-[#000000] border border-white/10 px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#585650] focus:outline-none focus:border-[#75FE4F] resize-none"
+                  className="w-full rounded-xl bg-[#000000] border border-white/10 px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#9A9890] focus:outline-none focus:border-[#75FE4F] resize-none"
                 />
               </div>
               <button
@@ -2265,6 +2386,7 @@ export default function App() {
 
       {/* Toast */}
       <div
+        role="status" aria-live="polite"
         className={`fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-[#FFFFFF] text-[#000000] text-xs font-mono-meta uppercase shadow-xl transition-all duration-300 pointer-events-none z-[100] ${
           toast.show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
         }`}
