@@ -239,13 +239,14 @@ const PROFILE_CONTENT = {
       org: "Infoseek Software Systems · Lucknow",
       period: "Jan – Apr 2026",
       details: "Built responsive web interfaces and full-stack functionality, worked with React and the MERN stack, developed the Monvique commerce project and helped rebuild a hospital website frontend.",
-      verification: { image: "/credentials/infoseek-internship-letter.webp", title: "Internship verification letter", date: "20 Apr 2026", alt: "Infoseek MERN stack internship verification letter for Aazam Shahid Khan, dated 20 April 2026" },
+      verification: { image: "/credentials/infoseek-internship-letter.webp", title: "Internship verification letter", badge: "Verification letter available", action: "View full letter", date: "20 Apr 2026", context: "MERN stack", alt: "Infoseek MERN stack internship verification letter for Aazam Shahid Khan, dated 20 April 2026" },
     },
     {
       role: "Tech Intern (Software Development)",
       org: "CampSum.com · Hybrid",
       period: "Jul – Oct 2025",
-      details: "Contributed to CampSum and its admin platform: authentication including Google OAuth, accommodation browsing and admin CRUD, user management, optimized image uploads, and session fixes.",
+      details: "Contributed to CampSum and its admin platform: authentication including Google OAuth, marketplace features, accommodation browsing and admin CRUD, user management, optimized image uploads, and session fixes.",
+      verification: { image: "/credentials/campsum.webp", title: "Internship completion certificate", badge: "Completion certificate available", action: "View full certificate", date: "4 Nov 2025", context: "25 Jul – 25 Oct 2025", alt: "CampSum Certificate of Completion for Aazam Shahid Khan", source: "https://www.linkedin.com/feed/update/urn:li:activity:7396203337794265088/" },
     },
     {
       role: "Independent Full-Stack Developer",
@@ -263,13 +264,6 @@ const PROFILE_CONTENT = {
     },
   ],
   certifications: [
-    {
-      title: "Tech Internship Completion", issuer: "CampSum Global Enterprises",
-      period: "25 Jul – 25 Oct 2025", issued: "Issued 4 Nov 2025",
-      details: "Three-month internship building marketplace and authentication features, Google OAuth, accommodation admin tools, and image optimization.",
-      image: "/credentials/campsum.webp", imageAlt: "CampSum Certificate of Completion for Aazam Shahid Khan",
-      source: "https://www.linkedin.com/feed/update/urn:li:activity:7396203337794265088/",
-    },
     {
       title: "Summer Internship & Technical Training", issuer: "India Space Lab",
       period: "15 Jun – 31 Jul 2025", issued: "2025",
@@ -1754,7 +1748,7 @@ export default function App() {
                             {item.role}
                           </div>
                           <div className="mt-0.5 text-sm text-[#9A9890]">{item.org}</div>
-                          {item.verification && <span className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#75FE4F]"><FileText className="w-3.5 h-3.5" aria-hidden="true" /> Verification letter available</span>}
+                          {item.verification && <span className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#75FE4F]"><FileText className="w-3.5 h-3.5" aria-hidden="true" /> {item.verification.badge}</span>}
                         </div>
                       </div>
                       <span
@@ -1773,10 +1767,13 @@ export default function App() {
                             <img src={item.verification.image} alt={item.verification.alt} loading="lazy" decoding="async" className="w-20 sm:w-24 shrink-0 aspect-[5/7] object-contain rounded-sm bg-white" />
                             <div className="min-w-0">
                               <div className="font-display text-base text-white font-medium">{item.verification.title}</div>
-                              <div className="mt-1 text-xs text-[#9A9890]">Issued {item.verification.date} · MERN stack</div>
-                              <span className="mt-3 inline-flex items-center gap-1.5 text-sm text-[#75FE4F]">View full letter <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></span>
+                              <div className="mt-1 text-xs text-[#9A9890]">Issued {item.verification.date} · {item.verification.context}</div>
+                              <span className="mt-3 inline-flex items-center gap-1.5 text-sm text-[#75FE4F]">{item.verification.action} <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></span>
                             </div>
                           </a>
+                        )}
+                        {item.verification?.source && (
+                          <a href={item.verification.source} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm text-[#9A9890] hover:text-white">LinkedIn evidence <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></a>
                         )}
                       </div>
                     )}
@@ -1824,7 +1821,7 @@ export default function App() {
               </div>
               <p className="text-sm text-[#9A9890] max-w-xs leading-relaxed">Original certificates from internships, technical workshops and professional events. Open any certificate to view it in full.</p>
             </header>
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {PROFILE_CONTENT.certifications.map((c) => (
                 <SpotlightCard key={c.title} className="rounded-2xl overflow-hidden flex flex-col">
                   <a href={c.image} target="_blank" rel="noopener noreferrer" aria-label={`View certificate: ${c.title}`} className="block bg-[#111111] p-4 border-b border-white/10 group focus-visible:outline-2 focus-visible:outline-[#75FE4F]">
@@ -2204,6 +2201,7 @@ export default function App() {
                     <div key={i} className="resume-entry">
                       <div className="font-medium text-white">{ex.role} — <span className="text-[#9A9890] font-normal">{ex.org} ({ex.period})</span></div>
                       <p className="text-xs text-[#9A9890]">{ex.details}</p>
+                      {ex.verification && <p className="text-xs text-[#9A9890]">{ex.verification.title} · Issued {ex.verification.date}</p>}
                     </div>
                   ))}
                 </div>
