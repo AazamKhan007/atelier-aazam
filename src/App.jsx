@@ -239,6 +239,7 @@ const PROFILE_CONTENT = {
       org: "Infoseek Software Systems · Lucknow",
       period: "Jan – Apr 2026",
       details: "Built responsive web interfaces and full-stack functionality, worked with React and the MERN stack, developed the Monvique commerce project and helped rebuild a hospital website frontend.",
+      verification: { image: "/credentials/infoseek-internship-letter.webp", title: "Internship verification letter", date: "20 Apr 2026", alt: "Infoseek MERN stack internship verification letter for Aazam Shahid Khan, dated 20 April 2026" },
     },
     {
       role: "Tech Intern (Software Development)",
@@ -1670,6 +1671,7 @@ export default function App() {
                             {item.role}
                           </div>
                           <div className="mt-0.5 text-sm text-[#9A9890]">{item.org}</div>
+                          {item.verification && <span className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#75FE4F]"><FileText className="w-3.5 h-3.5" aria-hidden="true" /> Verification letter available</span>}
                         </div>
                       </div>
                       <span
@@ -1681,9 +1683,19 @@ export default function App() {
                       </span>
                     </button>
                     {isOpen && (
-                      <p className="pb-7 sm:pl-36 text-sm sm:text-[15px] text-[#9A9890] max-w-2xl leading-relaxed">
-                        {item.details}
-                      </p>
+                      <div className="pb-7 sm:pl-36 text-sm sm:text-[15px] text-[#9A9890] leading-relaxed">
+                        <p className="max-w-2xl">{item.details}</p>
+                        {item.verification && (
+                          <a href={item.verification.image} target="_blank" rel="noopener noreferrer" className="mt-5 flex max-w-md items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-4 hover:border-[#75FE4F]/50 focus-visible:outline-2 focus-visible:outline-[#75FE4F]" aria-label={"View full " + item.verification.title}>
+                            <img src={item.verification.image} alt={item.verification.alt} loading="lazy" decoding="async" className="w-20 sm:w-24 shrink-0 aspect-[5/7] object-contain rounded-sm bg-white" />
+                            <div className="min-w-0">
+                              <div className="font-display text-base text-white font-medium">{item.verification.title}</div>
+                              <div className="mt-1 text-xs text-[#9A9890]">Issued {item.verification.date} · MERN stack</div>
+                              <span className="mt-3 inline-flex items-center gap-1.5 text-sm text-[#75FE4F]">View full letter <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></span>
+                            </div>
+                          </a>
+                        )}
+                      </div>
                     )}
                   </div>
                 );
