@@ -260,6 +260,7 @@ const PROFILE_CONTENT = {
       degree: "B.Tech · Computer Science & Engineering",
       school: "Khwaja Moinuddin Chishti Language University (KMCLU), Lucknow",
       period: "2022 – 2026",
+      cgpa: "8.05/10",
       details: "Computer Science Engineering graduate. Foundation in programming, web technologies, data structures, software development and database fundamentals.",
     },
   ],
@@ -1460,11 +1461,11 @@ export default function App() {
 
           <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
             <div className="lg:col-span-8">
-              <div className="hero-stagger delay-1 inline-flex items-center gap-2.5 text-[11px] font-mono-meta uppercase text-[#9A9890] mb-6 sm:mb-8">
-                <span className="px-2.5 py-1 rounded-full border border-[#75FE4F]/35 text-[#75FE4F] bg-[#75FE4F]/10">
+              <div className="hero-stagger delay-1 flex w-fit max-w-full flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-2.5 text-[11px] font-mono-meta uppercase text-[#9A9890] mb-6 sm:mb-8">
+                <span className="w-fit shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full border border-[#75FE4F]/35 text-[#75FE4F] bg-[#75FE4F]/10">
                   Based in Lucknow
                 </span>
-                <span onMouseEnter={scrambleRole} className="cursor-default">
+                <span onMouseEnter={scrambleRole} className="cursor-default leading-relaxed">
                   {roleDisplay}
                 </span>
               </div>
@@ -1804,6 +1805,7 @@ export default function App() {
                   </div>
                   <h3 className="mt-3 font-display text-xl font-medium text-[#FFFFFF]">{item.degree}</h3>
                   <div className="mt-1 text-sm text-[#9A9890]">{item.school}</div>
+                  {item.cgpa && <p className="mt-3 text-sm text-[#9A9890]">CGPA: <strong className="font-medium text-white">{item.cgpa}</strong></p>}
                   <p className="mt-3 text-sm text-[#9A9890] leading-relaxed">{item.details}</p>
                 </SpotlightCard>
               ))}
@@ -2224,7 +2226,7 @@ export default function App() {
               <section>
                 <h4 className="font-mono-meta text-[11px] uppercase text-[#75FE4F] mb-2">Education</h4>
                 {PROFILE_CONTENT.education.map((ed, i) => (
-                  <div key={i} className="resume-entry text-xs text-[#9A9890]"><span className="text-white font-medium">{ed.degree}</span> · {ed.school} ({ed.period})</div>
+                  <div key={i} className="resume-entry text-xs text-[#9A9890]"><span className="text-white font-medium">{ed.degree}</span> · {ed.school} ({ed.period}){ed.cgpa && <> · CGPA: {ed.cgpa}</>}</div>
                 ))}
               </section>
               <section>
