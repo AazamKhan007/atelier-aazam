@@ -34,33 +34,14 @@ const PROFILE = {
   stats: [
     { value: "2026", label: "CSE Graduation" },
     { value: "18", label: "Public Repos" },
-    { value: "08", label: "Selected Projects" },
     { value: "03", label: "Professional Roles" },
   ],
 };
 
 const PROJECTS = [
   {
-    id: "hustlehq",
-    code: "P.01",
-    title: "HustleHQ",
-    category: "Full-Stack",
-    lang: "Next.js · JavaScript",
-    gradient: "linear-gradient(135deg, #1E1C19 0%, #2D261F 55%, #0B0B0B 100%)",
-    url: "https://github.com/AazamKhan007/HustleHQ",
-    liveUrl: "https://hustle-hq-nh6s.vercel.app/",
-    description:
-      "AI-powered career assistance portal built with Next.js that helps users create resumes and cover letters, practice mock interviews, and get personalized industry insights.",
-    tags: ["Next.js", "JavaScript", "AI Workflows", "Full-Stack"],
-    highlights: [
-      "End-to-end resume & cover letter builder workflow",
-      "Interactive mock interview practice interface",
-      "Personalized industry insights dashboard",
-    ],
-  },
-  {
     id: "monvique",
-    code: "P.02",
+    code: "P.01",
     title: "Monvique",
     category: "Full-Stack",
     lang: "JavaScript · E-Commerce",
@@ -77,27 +58,9 @@ const PROJECTS = [
     ],
   },
   {
-    id: "finance-backend",
-    code: "P.03",
-    title: "Finance Dashboard Backend",
-    category: "Backend",
-    lang: "JavaScript · RBAC APIs",
-    gradient: "linear-gradient(135deg, #121817 0%, #1F2A27 55%, #050505 100%)",
-    url: "https://github.com/AazamKhan007/Finance-Dashboard-Backend",
-    liveUrl: "",
-    description:
-      "Backend system for a Finance Dashboard Application supporting role-based access control (RBAC), financial record management, and structured analytics APIs.",
-    tags: ["JavaScript", "REST API", "RBAC", "Analytics"],
-    highlights: [
-      "Role-based access control protecting sensitive routes",
-      "Financial record CRUD and validation endpoints",
-      "Analytics API layer built for dashboard visualizations",
-    ],
-  },
-  {
     id: "wanderlust",
-    code: "P.04",
-    title: "Wanderlust_",
+    code: "P.02",
+    title: "Wanderlust",
     category: "Full-Stack",
     lang: "JavaScript · RESTful App",
     gradient: "linear-gradient(135deg, #1A1715 0%, #2B2420 55%, #050505 100%)",
@@ -113,8 +76,60 @@ const PROJECTS = [
     ],
   },
   {
-    id: "nukkad-ninja",
+    id: "pitlane",
+    code: "P.03",
+    title: "DropBox / Pitlane",
+    category: "Full-Stack",
+    lang: "Rust · Electron · Kotlin · WebRTC",
+    gradient: "linear-gradient(135deg, #15171B 0%, #34201C 55%, #080808 100%)",
+    url: "https://github.com/AazamKhan007/DropBox",
+    liveUrl: "https://pitlane-share.vercel.app/",
+    description: "A cross-platform file-sharing project built to make transferring between devices less dependent on their operating systems. Native desktop and Android test builds use direct encrypted local transfer; the browser preview uses WebRTC.",
+    tags: ["Rust", "Electron", "Kotlin", "WebRTC", "Vercel"],
+    highlights: [
+      "Direct encrypted transfer with SHA-256 integrity checks",
+      "Downloadable Windows, macOS, Linux and Android preview builds",
+      "QR pairing and browser-to-browser preview; real-device testing ongoing",
+    ],
+  },
+  {
+    id: "cake-town",
+    code: "P.04",
+    title: "Cake Town",
+    category: "Creative UI",
+    lang: "React · Vite · Firebase",
+    gradient: "linear-gradient(135deg, #2D2019 0%, #614632 55%, #0B0B0B 100%)",
+    url: "https://github.com/AazamKhan007/Cake-Town",
+    liveUrl: "https://cake-town-tau.vercel.app/",
+    description: "A responsive bakery storefront concept with editorial product photography, an interactive catalog, custom cake enquiries, a cart and demo checkout.",
+    tags: ["React", "Vite", "Firebase", "Responsive UI"],
+    highlights: [
+      "Mobile-first storefront with detail pages, search and filters",
+      "Real photography, reviews and scroll-triggered bakery video",
+      "Guest cart and demo checkout; no live payment processing",
+    ],
+  },
+  {
+    id: "hustlehq",
     code: "P.05",
+    title: "HustleHQ",
+    category: "Full-Stack",
+    lang: "Next.js · JavaScript",
+    gradient: "linear-gradient(135deg, #1E1C19 0%, #2D261F 55%, #0B0B0B 100%)",
+    url: "https://github.com/AazamKhan007/HustleHQ",
+    liveUrl: "https://hustle-hq-nh6s.vercel.app/",
+    description:
+      "AI-powered career assistance portal built with Next.js that helps users create resumes and cover letters, practice mock interviews, and get personalized industry insights.",
+    tags: ["Next.js", "JavaScript", "AI Workflows", "Full-Stack"],
+    highlights: [
+      "End-to-end resume & cover letter builder workflow",
+      "Interactive mock interview practice interface",
+      "Personalized industry insights dashboard",
+    ],
+  },
+  {
+    id: "nukkad-ninja",
+    code: "P.06",
     title: "Nukkad Ninja",
     category: "Creative UI",
     lang: "JavaScript · Location App",
@@ -132,7 +147,7 @@ const PROJECTS = [
   },
   {
     id: "fluxway",
-    code: "P.06",
+    code: "P.07",
     title: "Fluxway",
     category: "Creative UI",
     lang: "GDG on Campus Solution Challenge",
@@ -149,37 +164,21 @@ const PROJECTS = [
     ],
   },
   {
-    id: "pitlane",
-    code: "P.07",
-    title: "Pitlane / DropBox",
-    category: "Full-Stack",
-    lang: "Rust · Electron · Kotlin · WebRTC",
-    gradient: "linear-gradient(135deg, #15171B 0%, #34201C 55%, #080808 100%)",
-    url: "https://github.com/AazamKhan007/DropBox",
-    liveUrl: "https://pitlane-share.vercel.app/",
-    description: "A cross-platform file-sharing project built to make transferring between devices less dependent on their operating systems. Native desktop and Android test builds use direct encrypted local transfer; the browser preview uses WebRTC.",
-    tags: ["Rust", "Electron", "Kotlin", "WebRTC", "Vercel"],
-    highlights: [
-      "Direct encrypted transfer with SHA-256 integrity checks",
-      "Downloadable Windows, macOS, Linux and Android preview builds",
-      "QR pairing and browser-to-browser preview; real-device testing ongoing",
-    ],
-  },
-  {
-    id: "cake-town",
+    id: "finance-backend",
     code: "P.08",
-    title: "Cake Town",
-    category: "Creative UI",
-    lang: "React · Vite · Firebase",
-    gradient: "linear-gradient(135deg, #2D2019 0%, #614632 55%, #0B0B0B 100%)",
-    url: "https://github.com/AazamKhan007/Cake-Town",
-    liveUrl: "https://cake-town-tau.vercel.app/",
-    description: "A responsive bakery storefront concept with editorial product photography, an interactive catalog, custom cake enquiries, a cart and demo checkout.",
-    tags: ["React", "Vite", "Firebase", "Responsive UI"],
+    title: "Finance Dashboard Backend",
+    category: "Backend",
+    lang: "JavaScript · RBAC APIs",
+    gradient: "linear-gradient(135deg, #121817 0%, #1F2A27 55%, #050505 100%)",
+    url: "https://github.com/AazamKhan007/Finance-Dashboard-Backend",
+    liveUrl: "",
+    description:
+      "Backend system for a Finance Dashboard Application supporting role-based access control (RBAC), financial record management, and structured analytics APIs.",
+    tags: ["JavaScript", "REST API", "RBAC", "Analytics"],
     highlights: [
-      "Mobile-first storefront with detail pages, search and filters",
-      "Real photography, reviews and scroll-triggered bakery video",
-      "Guest cart and demo checkout; no live payment processing",
+      "Role-based access control protecting sensitive routes",
+      "Financial record CRUD and validation endpoints",
+      "Analytics API layer built for dashboard visualizations",
     ],
   },
 ];
@@ -1601,7 +1600,7 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="mt-14 pt-10 border-t border-black/10 grid grid-cols-2 md:grid-cols-4 gap-8">
+              <div className="mt-14 pt-10 border-t border-black/10 grid grid-cols-3 gap-3 sm:gap-8">
                 {PROFILE.stats.map((st) => (
                   <div key={st.label}>
                     <div className="font-display text-4xl sm:text-5xl font-medium text-[#000000] tabular-nums">
@@ -1622,7 +1621,7 @@ export default function App() {
             <div>
               <span className="font-mono-meta text-[11px] uppercase bg-[#000000] text-[#75FE4F] px-2.5 py-1 inline-block">03 — Swiss Project Index</span>
               <h2 className="mt-4 font-display text-[clamp(2.4rem,5.5vw,4.6rem)] leading-[0.98] font-bold tracking-tight uppercase text-[#000000]">
-                Projects <span className="font-mono-meta text-2xl sm:text-3xl font-normal text-black/50 align-top">({filteredProjects.length.toString().padStart(2, "0")})</span>
+                Projects
               </h2>
             </div>
 
@@ -1686,7 +1685,7 @@ export default function App() {
               aria-expanded={showArchive}
               className="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-black/40 text-xs font-mono-meta uppercase text-[#43413C] hover:text-[#000000] hover:border-black"
             >
-              <span>{showArchive ? "Hide Extra Repositories" : `View More Repositories (${ARCHIVE_PROJECTS.length})`}</span>
+              <span>{showArchive ? "Hide Extra Repositories" : "View More Repositories"}</span>
               <Plus className={`w-3.5 h-3.5 transition-transform ${showArchive ? "rotate-45" : ""}`} />
             </LiquidButton>
 
