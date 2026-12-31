@@ -6,7 +6,7 @@ import {
   FileText,
   GraduationCap,
   Menu,
-  Pencil,
+  ChevronDown,
   Plus,
   Printer,
   Search,
@@ -226,41 +226,7 @@ const STACK_DATA = {
   ],
 };
 
-const LEGACY_DEFAULT_CUSTOM_STATE = {
-  experiences: [
-    {
-      role: "Independent Full-Stack Developer",
-      org: "GitHub · @AazamKhan007",
-      period: "Ongoing",
-      details:
-        "Shipping and maintaining 25 public repositories spanning Next.js AI apps (HustleHQ), full-stack e-commerce (Monvique), RBAC analytics APIs (Finance-Dashboard-Backend), and RESTful travel listings (Wanderlust_).",
-    },
-    {
-      role: "Solution Challenge Builder",
-      org: "GDSC · Project Fluxway",
-      period: "Project",
-      details:
-        "Designed and prototyped Fluxway, a sustainable logistics solution using smart rerouting concepts to minimize empty return trips.",
-    },
-  ],
-  education: [
-    {
-      degree: "Add Your Degree & Major",
-      school: "Click edit to add your university or college",
-      period: "Year – Year",
-      details:
-        "Editable slot — add your institution, graduation year, and coursework here, or share your details anytime to hardcode them.",
-    },
-  ],
-  certifications: [
-    { title: "GitHub PRO", issuer: "GitHub", year: "Active", details: "Verified PRO developer account badge on GitHub.", verified: true },
-    { title: "Pull Shark", issuer: "GitHub Achievements", year: "Earned", details: "Awarded for merging pull requests across repositories.", verified: true },
-    { title: "YOLO", issuer: "GitHub Achievements", year: "Earned", details: "Awarded for merging a pull request without code review.", verified: true },
-    { title: "GDSC Solution Challenge", issuer: "Fluxway Project", year: "Featured", details: "Sustainable logistics smart-rerouting prototype repository.", verified: true },
-  ],
-};
-
-const DEFAULT_CUSTOM_STATE = {
+const PROFILE_CONTENT = {
   experiences: [
     {
       role: "Team Lead",
@@ -302,34 +268,46 @@ const DEFAULT_CUSTOM_STATE = {
     },
   ],
   certifications: [
-    { title: "Tech Internship Completion", issuer: "CampSum Global Enterprises", year: "2025", details: "Three-month internship contributing to CampSum and its admin platform.", verified: false },
-    { title: "Summer Internship & Technical Training", issuer: "India Space Lab", year: "2025", details: "Technical training program and final report on Remote Sensing and GIS.", verified: false },
-    { title: "Make4Lucknow Buildathon", issuer: "Make4Lucknow · Team Alpha Squad", year: "2025", details: "Selected among the top 35 teams from 240+ project ideas; presented Nukkad Ninja.", verified: false },
-    { title: "GDG on Campus Solution Challenge", issuer: "GDG on Campus · Hack2skill", year: "2025", details: "Certificate of participation for Fluxway, a sustainable logistics prototype.", verified: false },
-    { title: "Frontend Web Development Internship", issuer: "MotionCut", year: "2023", details: "One-month internship focused on HTML, CSS and JavaScript.", verified: false },
+    {
+      title: "Tech Internship Completion", issuer: "CampSum Global Enterprises",
+      period: "25 Jul – 25 Oct 2025", issued: "Issued 4 Nov 2025",
+      details: "Three-month internship building marketplace and authentication features, Google OAuth, accommodation admin tools, and image optimization.",
+      image: "/credentials/campsum.webp", imageAlt: "CampSum Certificate of Completion for Aazam Shahid Khan",
+      source: "https://www.linkedin.com/feed/update/urn:li:activity:7396203337794265088/",
+    },
+    {
+      title: "Summer Internship & Technical Training", issuer: "India Space Lab",
+      period: "15 Jun – 31 Jul 2025", issued: "2025",
+      details: "Completed space science and technology training; prepared a final report on Remote Sensing and GIS.",
+      image: "/credentials/india-space-lab.webp", imageAlt: "India Space Lab summer internship certificate for Aazam Shahid Khan",
+      source: "https://www.linkedin.com/feed/update/urn:li:activity:7364672183165464576/",
+    },
+    {
+      title: "Frontend Web Development Internship", issuer: "MotionCut",
+      period: "5 Oct – 5 Nov 2023", issued: "2023",
+      details: "One-month frontend web development internship focused on HTML, CSS and JavaScript.",
+      image: "/credentials/motioncut.webp", imageAlt: "MotionCut Certificate of Internship for Aazam Shahid Khan",
+      source: "https://www.linkedin.com/feed/update/urn:li:activity:7129436510793216000/",
+    },
+  ],
+  hackathons: [
+    {
+      title: "Make4Lucknow Buildathon", issuer: "Kalam Pragati · ERA Foundation · AKTU Training & Placement Cell",
+      period: "19–20 Jun 2025 · AKTU, Lucknow", project: "Nukkad Ninja", result: "Top 35 teams shortlisted",
+      details: "Team Alpha Squad was selected among 35 teams from 240+ project ideas. Presented a mobile-first street-food discovery prototype focused on location, affordability and hygiene.",
+      source: "https://www.linkedin.com/feed/update/urn:li:activity:7342290797410603008/",
+      projectUrl: "https://github.com/AazamKhan007/Nukkad-Ninja",
+    },
+    {
+      title: "GDG on Campus Solution Challenge", issuer: "Google Developer Groups on Campus · Hack2skill",
+      period: "2025 · Lucknow bootcamp opportunity", project: "Fluxway", result: "Certificate of participation",
+      details: "Prototyped a logistics solution to reduce empty truck journeys through smarter rerouting, and earned the opportunity to attend an offline bootcamp in Lucknow.",
+      image: "/credentials/gdg-solution-challenge.webp", imageAlt: "GDG on Campus Solution Challenge participation certificate for Aazam Shahid Khan",
+      source: "https://www.linkedin.com/feed/update/urn:li:activity:7357482666025242625/",
+      projectUrl: "https://github.com/AazamKhan007/Fluxway",
+    },
   ],
 };
-
-const STORAGE_KEY = "atelier_aazam_react_v1";
-const PROFILE_REVISION = 2;
-
-function loadProfileState(raw) {
-  if (!raw) return { ...DEFAULT_CUSTOM_STATE, profileRevision: PROFILE_REVISION };
-  const saved = JSON.parse(raw);
-  if (!saved || typeof saved !== "object") return { ...DEFAULT_CUSTOM_STATE, profileRevision: PROFILE_REVISION };
-  if (saved.profileRevision === PROFILE_REVISION) return saved;
-  const result = { ...DEFAULT_CUSTOM_STATE, profileRevision: PROFILE_REVISION };
-  // Replace the old built-in defaults but preserve genuinely added or edited local entries.
-  for (const key of ["experiences", "education", "certifications"]) {
-    if (!Array.isArray(saved[key])) continue;
-    const previousDefaults = new Set(LEGACY_DEFAULT_CUSTOM_STATE[key].map((entry) => JSON.stringify(entry)));
-    const customEntries = saved[key].filter((entry) => entry && !previousDefaults.has(JSON.stringify(entry)));
-    if (key === "education" && customEntries.length) result[key] = customEntries;
-    else if (customEntries.length) result[key] = [...DEFAULT_CUSTOM_STATE[key], ...customEntries.filter((entry) =>
-      !DEFAULT_CUSTOM_STATE[key].some((current) => JSON.stringify(current) === JSON.stringify(entry)))];
-  }
-  return result;
-}
 
 /* ============================================================================
    REUSABLE INTERACTIVE COMPONENTS (Osmo Supply + React Bits Inspired)
@@ -786,16 +764,6 @@ function ScrollRevealWords({ text, className = "" }) {
 
 export default function App() {
   const [showPreloader, setShowPreloader] = useState(true);
-  const [customState, setCustomState] = useState(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return loadProfileState(raw);
-    } catch {
-      /* ignore storage errors */
-    }
-    return loadProfileState(null);
-  });
-
   const [activeFilter, setActiveFilter] = useState("All");
   const [activeStack, setActiveStack] = useState("Frontend");
   const [showArchive, setShowArchive] = useState(false);
@@ -814,11 +782,9 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [cmdkOpen, setCmdkOpen] = useState(false);
   const [cmdkQuery, setCmdkQuery] = useState("");
-  const [entryModalKind, setEntryModalKind] = useState(null);
 
   // Forms
   const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
-  const [entryForm, setEntryForm] = useState({ f1: "", f2: "", f3: "", f4: "" });
   const [toast, setToast] = useState({ show: false, text: "" });
 
   // Refs for smooth pointer tracking
@@ -861,15 +827,6 @@ export default function App() {
     },
     [showToast]
   );
-
-  // Persist custom state
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(customState));
-    } catch {
-      /* ignore */
-    }
-  }, [customState]);
 
   // Live IST clock
   useEffect(() => {
@@ -998,7 +955,6 @@ export default function App() {
         setActiveProject(null);
         setContactOpen(false);
         setResumeOpen(false);
-        setEntryModalKind(null);
       }
     };
     document.addEventListener("keydown", onKey);
@@ -1014,12 +970,12 @@ export default function App() {
 
   // Body scroll lock when any overlay is open
   useEffect(() => {
-    const locked = Boolean(activeProject || contactOpen || resumeOpen || cmdkOpen || entryModalKind);
+    const locked = Boolean(activeProject || contactOpen || resumeOpen || cmdkOpen);
     document.body.style.overflow = locked ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [activeProject, contactOpen, resumeOpen, cmdkOpen, entryModalKind]);
+  }, [activeProject, contactOpen, resumeOpen, cmdkOpen]);
 
   // Role scramble hover
   const scrambleRole = () => {
@@ -1055,43 +1011,6 @@ export default function App() {
     [activeFilter]
   );
 
-  const openEntryModal = (kind) => {
-    setEntryModalKind(kind);
-    if (kind === "education" && customState.education[0]) {
-      const e = customState.education[0];
-      setEntryForm({ f1: e.degree, f2: e.school, f3: e.period, f4: e.details });
-    } else {
-      setEntryForm({ f1: "", f2: "", f3: "", f4: "" });
-    }
-  };
-
-  const handleEntrySubmit = (e) => {
-    e.preventDefault();
-    const { f1, f2, f3, f4 } = entryForm;
-    const summary = f4.trim() || "Added via portfolio editor.";
-    if (entryModalKind === "experience") {
-      setCustomState((prev) => ({
-        ...prev,
-        experiences: [{ role: f1.trim(), org: f2.trim(), period: f3.trim(), details: summary }, ...prev.experiences],
-      }));
-    } else if (entryModalKind === "education") {
-      setCustomState((prev) => ({
-        ...prev,
-        education: [{ degree: f1.trim(), school: f2.trim(), period: f3.trim(), details: summary }],
-      }));
-    } else if (entryModalKind === "certification") {
-      setCustomState((prev) => ({
-        ...prev,
-        certifications: [
-          ...prev.certifications,
-          { title: f1.trim(), issuer: f2.trim(), year: f3.trim(), details: summary, verified: false },
-        ],
-      }));
-    }
-    setEntryModalKind(null);
-    showToast("Saved to portfolio");
-  };
-
   const handleContactSubmit = (e) => {
     e.preventDefault();
     const { name, email, message } = contactForm;
@@ -1109,7 +1028,9 @@ export default function App() {
       { group: "Navigate", label: "About / Manifesto", run: () => scrollToSection("about") },
       { group: "Navigate", label: "Selected Work", run: () => scrollToSection("work") },
       { group: "Navigate", label: "Experience & Roles", run: () => scrollToSection("experience") },
-      { group: "Navigate", label: "Education & Certifications", run: () => scrollToSection("credentials") },
+      { group: "Navigate", label: "Education", run: () => scrollToSection("credentials") },
+      { group: "Navigate", label: "Certificates", run: () => scrollToSection("certifications") },
+      { group: "Navigate", label: "Hackathons & Challenges", run: () => scrollToSection("hackathons") },
       { group: "Navigate", label: "Tech Stack", run: () => scrollToSection("stack") },
       ...PROJECTS.map((p) => ({
         group: "Project",
@@ -1129,12 +1050,6 @@ export default function App() {
     if (!q) return cmdkItems;
     return cmdkItems.filter((i) => i.label.toLowerCase().includes(q) || i.group.toLowerCase().includes(q));
   }, [cmdkQuery, cmdkItems]);
-
-  const entryMeta = {
-    experience: { title: "Add Experience", l1: "Role / Title", l2: "Company / Team", l3: "Duration", l4: "Key Work & Impact" },
-    education: { title: "Update Education", l1: "Degree & Major", l2: "Institution / University", l3: "Years", l4: "Coursework / Highlights" },
-    certification: { title: "Add Certification", l1: "Certificate Name", l2: "Issuing Platform", l3: "Year", l4: "Short Summary" },
-  };
 
   return (
     <div className="min-h-screen bg-[#000000] text-[#FFFFFF] selection:bg-[#75FE4F] selection:text-[#000000] grain overflow-x-hidden">
@@ -1728,24 +1643,17 @@ export default function App() {
                   Journey &amp; <span className="font-serif-accent text-[#9A9890] text-[1.08em]">Roles</span>
                 </h2>
               </div>
-              <LiquidButton
-                onClick={() => openEntryModal("experience")}
-                flairColor="#75FE4F"
-                className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/15 text-xs font-mono-meta uppercase text-[#FFFFFF] hover:text-[#000000] hover:border-[#75FE4F]"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Experience</span>
-              </LiquidButton>
             </div>
 
             <div className="divide-y divide-white/10 border-b border-white/10">
-              {customState.experiences.map((item, idx) => {
+              {PROFILE_CONTENT.experiences.map((item, idx) => {
                 const isOpen = openExpIdx === idx;
                 return (
                   <div key={`${item.role}-${idx}`}>
                     <button
                       type="button"
                       onClick={() => setOpenExpIdx(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
                       className="w-full py-7 flex items-center justify-between gap-6 text-left group"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
@@ -1759,10 +1667,10 @@ export default function App() {
                       </div>
                       <span
                         className={`text-[#9A9890] w-8 h-8 rounded-full border border-white/10 flex items-center justify-center shrink-0 transition-transform duration-300 ${
-                          isOpen ? "rotate-45 border-[#75FE4F] text-[#75FE4F]" : ""
+                          isOpen ? "rotate-180 border-[#75FE4F] text-[#75FE4F]" : ""
                         }`}
                       >
-                        <Plus className="w-4 h-4" />
+                        <ChevronDown className="w-4 h-4" aria-hidden="true" />
                       </span>
                     </button>
                     {isOpen && (
@@ -1777,84 +1685,107 @@ export default function App() {
           </div>
         </section>
 
-        {/* EDUCATION & CERTIFICATIONS */}
-        <section id="credentials" className="py-24 sm:py-32 max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        {/* EDUCATION */}
+        <section id="credentials" className="py-20 sm:py-28 max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             <div className="lg:col-span-5">
-              <div className="flex items-center justify-between gap-4 mb-6">
-                <div>
-                  <span className="font-mono-meta text-[11px] uppercase text-[#75FE4F]">05 — Education</span>
-                  <h2 className="mt-2 font-display text-3xl sm:text-4xl font-medium">
-                    Academic <span className="font-serif-accent text-[#9A9890]">Path</span>
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => openEntryModal("education")}
-                  data-cursor="EDIT"
-                  aria-label="Edit education"
-                  className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-[#9A9890] hover:text-[#75FE4F] hover:border-[#75FE4F] transition-colors shrink-0"
-                >
-                  <Pencil className="w-3.5 h-3.5" />
-                </button>
-              </div>
-              <div className="space-y-4">
-                {customState.education.map((item, idx) => (
-                  <SpotlightCard key={idx} className="p-6 rounded-2xl">
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="font-mono-meta text-[11px] uppercase text-[#75FE4F]">{item.period}</span>
-                      <GraduationCap className="w-4 h-4 text-[#66645E]" />
-                    </div>
-                    <h3 className="mt-3 font-display text-xl font-medium text-[#FFFFFF]">{item.degree}</h3>
-                    <div className="mt-1 text-sm text-[#9A9890]">{item.school}</div>
-                    <p className="mt-3 text-xs text-[#66645E] leading-relaxed">{item.details}</p>
-                  </SpotlightCard>
-                ))}
+              <span className="font-mono-meta text-[11px] uppercase text-[#75FE4F]">05 — Education</span>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-medium">Academic <span className="font-serif-accent text-[#9A9890]">Path</span></h2>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                <button onClick={() => scrollToSection("certifications")} className="text-[#9A9890] hover:text-[#75FE4F]">Certificates <ArrowDownRight className="inline w-3.5 h-3.5" aria-hidden="true" /></button>
+                <button onClick={() => scrollToSection("hackathons")} className="text-[#9A9890] hover:text-[#75FE4F]">Hackathons <ArrowDownRight className="inline w-3.5 h-3.5" aria-hidden="true" /></button>
               </div>
             </div>
+            <div className="lg:col-span-7 space-y-4">
+              {PROFILE_CONTENT.education.map((item) => (
+                <SpotlightCard key={item.degree} className="p-6 sm:p-8 rounded-2xl">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="font-mono-meta text-[11px] uppercase text-[#75FE4F]">{item.period}</span>
+                    <GraduationCap className="w-5 h-5 text-[#9A9890]" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-3 font-display text-xl font-medium text-[#FFFFFF]">{item.degree}</h3>
+                  <div className="mt-1 text-sm text-[#9A9890]">{item.school}</div>
+                  <p className="mt-3 text-sm text-[#9A9890] leading-relaxed">{item.details}</p>
+                </SpotlightCard>
+              ))}
+            </div>
+          </div>
+        </section>
 
-            <div className="lg:col-span-7">
-              <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-                <div>
-                  <span className="font-mono-meta text-[11px] uppercase text-[#75FE4F]">
-                    06 — Certifications &amp; Honors
-                  </span>
-                  <h2 className="mt-2 font-display text-3xl sm:text-4xl font-medium">Credentials</h2>
-                </div>
-                <LiquidButton
-                  onClick={() => openEntryModal("certification")}
-                  flairColor="#75FE4F"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 text-xs font-mono-meta uppercase text-[#FFFFFF] hover:text-[#000000] hover:border-[#75FE4F]"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>Add Certificate</span>
-                </LiquidButton>
+        {/* CERTIFICATES */}
+        <section id="certifications" className="py-20 sm:py-28 bg-[#070707] border-y border-white/10">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+            <header className="pb-8 border-b border-white/10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <div>
+                <span className="font-mono-meta text-[11px] uppercase text-[#75FE4F]">06 — Certificates</span>
+                <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.04] font-medium">Training &amp; <span className="font-serif-accent text-[#9A9890]">Certifications</span></h2>
               </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {customState.certifications.map((c, idx) => (
-                  <SpotlightCard key={`${c.title}-${idx}`} className="p-5 rounded-2xl flex flex-col justify-between gap-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full font-mono-meta text-[10px] uppercase border ${
-                          c.verified
-                            ? "border-[#75FE4F]/40 text-[#75FE4F] bg-[#75FE4F]/5"
-                            : "border-white/15 text-[#9A9890]"
-                        }`}
-                      >
-                        {c.verified ? "Verified" : "Credential"}
-                      </span>
-                      <span className="font-mono-meta text-[11px] text-[#66645E]">{c.year}</span>
+              <p className="text-sm text-[#9A9890] max-w-xs leading-relaxed">Original certificates from completed internships and technical training. Open any certificate to view it in full.</p>
+            </header>
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {PROFILE_CONTENT.certifications.map((c) => (
+                <SpotlightCard key={c.title} className="rounded-2xl overflow-hidden flex flex-col">
+                  <a href={c.image} target="_blank" rel="noopener noreferrer" aria-label={`View certificate: ${c.title}`} className="block bg-[#111111] p-4 border-b border-white/10 group focus-visible:outline-2 focus-visible:outline-[#75FE4F]">
+                    <img src={c.image} alt={c.imageAlt} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-contain rounded-md transition-transform duration-300 group-hover:scale-[1.02]" />
+                  </a>
+                  <div className="p-5 flex-1 flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[10px] uppercase">
+                      <span className="text-[#75FE4F]">Completion certificate</span>
+                      <span className="text-[#9A9890]">{c.issued}</span>
                     </div>
                     <div>
-                      <h3 className="font-display text-lg font-medium text-[#FFFFFF]">{c.title}</h3>
-                      <div className="text-xs text-[#9A9890] mt-0.5">{c.issuer}</div>
-                      <p className="text-xs text-[#66645E] mt-2 leading-relaxed">{c.details}</p>
+                      <h3 className="font-display text-xl font-medium">{c.title}</h3>
+                      <p className="text-sm text-[#9A9890] mt-1">{c.issuer}</p>
+                      <p className="text-xs text-[#9A9890] mt-2">{c.period}</p>
                     </div>
-                  </SpotlightCard>
-                ))}
-              </div>
+                    <p className="text-sm leading-relaxed text-[#9A9890]">{c.details}</p>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-auto pt-3 border-t border-white/10">
+                      <a href={c.image} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-[#75FE4F] hover:underline">View certificate <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></a>
+                      <a href={c.source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-[#9A9890] hover:text-white">LinkedIn evidence <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></a>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              ))}
             </div>
+          </div>
+        </section>
+
+        {/* HACKATHONS & CHALLENGES */}
+        <section id="hackathons" className="py-20 sm:py-28 max-w-7xl mx-auto px-5 sm:px-8">
+          <header className="pb-8 border-b border-white/10">
+            <span className="font-mono-meta text-[11px] uppercase text-[#75FE4F]">07 — Hackathons &amp; Challenges</span>
+            <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.04] font-medium">Building <span className="font-serif-accent text-[#9A9890]">Together</span></h2>
+            <p className="mt-3 max-w-xl text-sm text-[#9A9890]">Collaborative problem-solving, prototypes and community challenges.</p>
+          </header>
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {PROFILE_CONTENT.hackathons.map((h, idx) => (
+              <SpotlightCard key={h.title} className="p-6 sm:p-8 rounded-2xl flex flex-col gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono-meta text-[11px] text-[#9A9890]">H.0{idx + 1}</span>
+                  <span className="font-mono-meta text-[10px] uppercase text-[#75FE4F] border border-[#75FE4F]/25 rounded-full px-3 py-1">{h.result}</span>
+                </div>
+                <div>
+                  <h3 className="font-display text-2xl font-medium">{h.title}</h3>
+                  <p className="mt-1 text-sm text-[#9A9890]">{h.issuer}</p>
+                  <p className="mt-2 text-xs text-[#9A9890]">{h.period}</p>
+                </div>
+                <div className="border-t border-white/10 pt-4">
+                  <span className="font-mono-meta uppercase text-[10px] text-[#9A9890]">Project</span>
+                  <h4 className="font-display text-lg text-[#FFFFFF] mt-1">{h.project}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-[#9A9890]">{h.details}</p>
+                </div>
+                {h.image && (
+                  <a href={h.image} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-[#111111] p-3 border border-white/10 focus-visible:outline-2 focus-visible:outline-[#75FE4F]" aria-label={`View certificate: ${h.title}`}>
+                    <img src={h.image} alt={h.imageAlt} loading="lazy" decoding="async" className="w-full max-h-48 object-contain rounded-md" />
+                  </a>
+                )}
+                <div className="mt-auto flex flex-wrap gap-x-4 gap-y-3 border-t border-white/10 pt-4">
+                  <a href={h.projectUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-[#75FE4F] hover:underline">Project repository <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></a>
+                  {h.image && <a href={h.image} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-[#9A9890] hover:text-white">View certificate <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></a>}
+                  <a href={h.source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-[#9A9890] hover:text-white">LinkedIn evidence <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></a>
+                </div>
+              </SpotlightCard>
+            ))}
           </div>
         </section>
 
@@ -1863,7 +1794,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-white/10">
               <div>
-                <span className="font-mono-meta text-[11px] uppercase text-[#75FE4F]">07 — Technical Stack</span>
+                <span className="font-mono-meta text-[11px] uppercase text-[#75FE4F]">08 — Technical Stack</span>
                 <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.04] font-medium">
                   Tools I <span className="font-serif-accent text-[#9A9890] text-[1.08em]">Craft</span> With
                 </h2>
@@ -1905,7 +1836,7 @@ export default function App() {
           <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
               <div>
-                <span className="font-mono-meta text-[11px] uppercase bg-black text-[#75FE4F] px-2.5 py-1 inline-block">08 — Get in Touch</span>
+                <span className="font-mono-meta text-[11px] uppercase bg-black text-[#75FE4F] px-2.5 py-1 inline-block">09 — Get in Touch</span>
                 <h2 className="mt-5 font-display text-[clamp(2.8rem,7vw,6.2rem)] leading-[0.92] font-bold uppercase text-black">
                   Let&apos;s build
                   <br />
@@ -2170,7 +2101,7 @@ export default function App() {
               <div>
                 <div className="font-mono-meta text-[10px] uppercase text-[#75FE4F] mb-2">Experience</div>
                 <div className="space-y-2.5">
-                  {customState.experiences.map((ex, i) => (
+                  {PROFILE_CONTENT.experiences.map((ex, i) => (
                     <div key={i}>
                       <div className="font-medium text-[#FFFFFF]">
                         {ex.role} — <span className="text-[#9A9890] font-normal">{ex.org} ({ex.period})</span>
@@ -2182,7 +2113,7 @@ export default function App() {
               </div>
               <div>
                 <div className="font-mono-meta text-[10px] uppercase text-[#75FE4F] mb-2">Education &amp; Credentials</div>
-                {customState.education.map((ed, i) => (
+                {PROFILE_CONTENT.education.map((ed, i) => (
                   <div key={i} className="text-xs text-[#9A9890]">
                     <span className="text-[#FFFFFF] font-medium">{ed.degree}</span> · {ed.school} ({ed.period})
                   </div>
@@ -2307,86 +2238,6 @@ export default function App() {
               >
                 <span>Prepare Email Draft</span>
                 <Send className="w-4 h-4" />
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Add/Edit Entry Modal */}
-      {entryModalKind && (
-        <div
-          onClick={(e) => e.target === e.currentTarget && setEntryModalKind(null)}
-          className="fixed inset-0 z-70 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-lg rounded-2xl bg-[#0C0C0C] border border-white/10 p-6 sm:p-8">
-            <div className="flex items-center justify-between pb-5 border-b border-white/10">
-              <h3 className="font-display text-2xl font-medium">{entryMeta[entryModalKind].title}</h3>
-              <button
-                type="button"
-                onClick={() => setEntryModalKind(null)}
-                aria-label="Close modal"
-                className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-[#9A9890] hover:text-[#FFFFFF]"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <form onSubmit={handleEntrySubmit} className="mt-6 space-y-4">
-              <div>
-                <label className="block font-mono-meta text-[11px] uppercase text-[#9A9890] mb-1.5">
-                  {entryMeta[entryModalKind].l1}
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={entryForm.f1}
-                  onChange={(e) => setEntryForm((f) => ({ ...f, f1: e.target.value }))}
-                  className="w-full rounded-xl bg-[#000000] border border-white/10 px-4 py-3 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#75FE4F]"
-                />
-              </div>
-              <div>
-                <label className="block font-mono-meta text-[11px] uppercase text-[#9A9890] mb-1.5">
-                  {entryMeta[entryModalKind].l2}
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={entryForm.f2}
-                  onChange={(e) => setEntryForm((f) => ({ ...f, f2: e.target.value }))}
-                  className="w-full rounded-xl bg-[#000000] border border-white/10 px-4 py-3 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#75FE4F]"
-                />
-              </div>
-              <div>
-                <label className="block font-mono-meta text-[11px] uppercase text-[#9A9890] mb-1.5">
-                  {entryMeta[entryModalKind].l3}
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. 2025 – Present"
-                  value={entryForm.f3}
-                  onChange={(e) => setEntryForm((f) => ({ ...f, f3: e.target.value }))}
-                  className="w-full rounded-xl bg-[#000000] border border-white/10 px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#585650] focus:outline-none focus:border-[#75FE4F]"
-                />
-              </div>
-              <div>
-                <label className="block font-mono-meta text-[11px] uppercase text-[#9A9890] mb-1.5">
-                  {entryMeta[entryModalKind].l4}
-                </label>
-                <textarea
-                  rows={3}
-                  value={entryForm.f4}
-                  onChange={(e) => setEntryForm((f) => ({ ...f, f4: e.target.value }))}
-                  className="w-full rounded-xl bg-[#000000] border border-white/10 px-4 py-3 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#75FE4F] resize-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full py-3.5 rounded-full bg-[#FFFFFF] text-[#000000] text-sm font-medium hover:bg-[#75FE4F] transition-colors"
-              >
-                Save to Portfolio
               </button>
             </form>
           </div>
