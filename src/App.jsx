@@ -1588,7 +1588,7 @@ export default function App() {
         <VelocityMarquee reducedMotion={reducedMotion} />
 
         {/* ABOUT / MANIFESTO (Warm Stone Light Contrast Band) */}
-        <section id="about" className="bg-[#FFFFFF] text-[#000000] py-24 sm:py-32">
+        <section id="about" className="bg-[#FFFFFF] text-[#000000] pt-24 pb-9 sm:py-32">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-3">
               <span className="font-mono-meta text-[11px] uppercase text-[#585650]">02 — Manifesto</span>
@@ -1630,7 +1630,7 @@ export default function App() {
         </section>
 
         {/* SELECTED WORK — SWISS ACID WHITE CHAPTER */}
-        <section id="work" className="py-16 sm:py-32 bg-[#FFFFFF] text-[#000000] border-y border-black">
+        <section id="work" className="pt-10 pb-16 sm:py-32 bg-[#FFFFFF] text-[#000000] border-y border-black">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 pb-6 sm:pb-10 border-b border-black">
             <div>
