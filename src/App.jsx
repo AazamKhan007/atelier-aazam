@@ -283,11 +283,17 @@ const PROFILE_CONTENT = {
       source: "https://www.linkedin.com/feed/update/urn:li:activity:7364672183165464576/",
     },
     {
-      title: "Frontend Web Development Internship", issuer: "MotionCut",
-      period: "5 Oct – 5 Nov 2023", issued: "2023",
-      details: "One-month frontend web development internship focused on HTML, CSS and JavaScript.",
-      image: "/credentials/motioncut.webp", imageAlt: "MotionCut Certificate of Internship for Aazam Shahid Khan",
-      source: "https://www.linkedin.com/feed/update/urn:li:activity:7129436510793216000/",
+      title: "Android App Development Using Kotlin", issuer: "Techobytes Technologies · E-Cell, IIT Kanpur",
+      period: "14–15 Oct 2023 · IIT Kanpur", issued: "2023", kind: "Participation certificate",
+      details: "Completed the two-day National Tech Workshop Series 2023 during E-Summit, exploring Android application development using Kotlin.",
+      image: "/credentials/iitk-android-workshop.webp", imageAlt: "National Tech Workshop Series 2023 Android App Development participation certificate for Aazam Shahid Khan",
+      source: "https://lnkd.in/p/dCYZve6Y",
+    },
+    {
+      title: "Entrepreneurial Summit 2023", issuer: "Entrepreneurship Cell, IIT Kanpur",
+      period: "13–15 Oct 2023 · IIT Kanpur", issued: "2023", kind: "Participation certificate",
+      details: "Attended E-Summit ’23, the entrepreneurship summit conducted by E-Cell at IIT Kanpur.",
+      image: "/credentials/iitk-e-summit.webp", imageAlt: "E-Summit 2023 certificate of participation for Aazam Shahid Khan",
     },
   ],
   hackathons: [
@@ -1721,9 +1727,9 @@ export default function App() {
                 <span className="font-mono-meta text-[11px] uppercase text-[#75FE4F]">06 — Certificates</span>
                 <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.04] font-medium">Training &amp; <span className="font-serif-accent text-[#9A9890]">Certifications</span></h2>
               </div>
-              <p className="text-sm text-[#9A9890] max-w-xs leading-relaxed">Original certificates from completed internships and technical training. Open any certificate to view it in full.</p>
+              <p className="text-sm text-[#9A9890] max-w-xs leading-relaxed">Original certificates from internships, technical workshops and professional events. Open any certificate to view it in full.</p>
             </header>
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               {PROFILE_CONTENT.certifications.map((c) => (
                 <SpotlightCard key={c.title} className="rounded-2xl overflow-hidden flex flex-col">
                   <a href={c.image} target="_blank" rel="noopener noreferrer" aria-label={`View certificate: ${c.title}`} className="block bg-[#111111] p-4 border-b border-white/10 group focus-visible:outline-2 focus-visible:outline-[#75FE4F]">
@@ -1731,7 +1737,7 @@ export default function App() {
                   </a>
                   <div className="p-5 flex-1 flex flex-col gap-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[10px] uppercase">
-                      <span className="text-[#75FE4F]">Completion certificate</span>
+                      <span className="text-[#75FE4F]">{c.kind || "Completion certificate"}</span>
                       <span className="text-[#9A9890]">{c.issued}</span>
                     </div>
                     <div>
@@ -1742,7 +1748,7 @@ export default function App() {
                     <p className="text-sm leading-relaxed text-[#9A9890]">{c.details}</p>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-auto pt-3 border-t border-white/10">
                       <a href={c.image} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-[#75FE4F] hover:underline">View certificate <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></a>
-                      <a href={c.source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-[#9A9890] hover:text-white">LinkedIn evidence <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></a>
+                      {c.source && <a href={c.source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-[#9A9890] hover:text-white">LinkedIn evidence <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></a>}
                     </div>
                   </div>
                 </SpotlightCard>
