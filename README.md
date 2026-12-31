@@ -2,7 +2,7 @@
 
 Personal interactive portfolio website for **Aazam Shahid Khan** (`@AazamKhan007`) — built with a restrained editorial design, smooth scroll choreography, and interactive case-study drawers.
 
-Live site: https://atelier-aazam.vercel.app/
+Live site: https://aazamkhan.me/
 
 LinkedIn: https://www.linkedin.com/in/aazamkhan0007
 
